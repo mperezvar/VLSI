@@ -1,3 +1,10 @@
+# Novedades del fork
+Se añadió un segmento de test en la carpeta cocotb, que contiene un testbench usando python que verifica que el valor de las operaciones hechas por el procesador si tengan el output esperado en el registro de UART (No envía datos por UART, solamente verifica que el resultado antes de enviarse por UART sea el correcto).
+
+-Estamos trabajando en añadir en el cocotb un test que verifique el envío de los mensajes por UART
+-Estamos trabajando en añadir el test de cocotb para el procesador sintetizado
+-Pendientes corregir problemas en el clock del SPI flash y RAM y la unificación de ambos Mapped SPI Flash
+
 # Instalación de Herramientas – Flujo ASIC
 
 Este documento recoge los pasos para instalar las herramientas utilizadas para trabajar con en el flujo de diseño ASIC 
