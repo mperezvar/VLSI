@@ -294,6 +294,97 @@ ignora la escritura.
 - Tres lecturas en secuencia: `tinytapeout/spi_flash_3reads.svg`
 
 ---
+## 11. Generar la netlist post-síntesis del SoC `femto` con Podman y Yosys
+
+Este procedimiento sintetiza el módulo `femto` que instancia el banco de pruebas de cocotb. Yosys convierte el RTL del SoC en una netlist Verilog de celdas estándar SKY130. La netlist permite simular el diseño a nivel de compuertas antes de la colocación y el ruteo.
+
+La versión del script incluida aquí sintetiza la CPU `FemtoRV32`, la UART y los dos controladores `MappedSPIFlash` y `MappedSPIRAM`. Los modelos de las memorias SPI externas y el firmware se cargan durante la simulación.
+
+### 11.1. Preparar el entorno
+
+En Ubuntu, instala Podman y el soporte para entornos virtuales de Python:
+
+```bash
+sudo apt update
+sudo apt install -y podman python3-venv
+```
+
+Desde cualquier carpeta dentro de tu copia del repositorio `VLSI`, ejecuta los siguientes comandos en la misma terminal:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"
+export VLSI_ROOT="$PWD"
+export IMAGE="ghcr.io/librelane/librelane:2.4.2"
+
+podman pull "$IMAGE"
+podman --cgroup-manager=cgroupfs run --rm \
+    --entrypoint yosys "$IMAGE" -V
+```
+
+El último comando debe imprimir la versión de Yosys. Se usa `--cgroup-manager=cgroupfs` para que Podman pueda iniciar el contenedor en sesiones donde `crun` falla al comunicarse con `systemd` mediante `sd-bus`.
+
+### 11.2. Localizar o instalar la biblioteca SKY130
+
+El script de síntesis utiliza la biblioteca `sky130_fd_sc_hd` en la condición típica de 25 °C y 1,80 V. Si ya tienes el PDK instalado, asigna a `PDK_ROOT` el directorio que **contiene** `sky130A`. Por ejemplo:
+
+```bash
+export PDK_ROOT="${PDK_ROOT:-$HOME/.volare}"
+export LIB_REL="sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+ls -lh "$PDK_ROOT/$LIB_REL"
+```
+
+Si `ls` muestra el archivo `.lib`, continúa con la sección 11.3. Si todavía no tienes el PDK, instala la revisión usada por el proyecto:
+
+```bash
+export PDK_ROOT="$HOME/ttsky25b-pdk"
+python3 -m venv "$HOME/.venvs/femto-pdk"
+"$HOME/.venvs/femto-pdk/bin/pip" install ciel
+
+"$HOME/.venvs/femto-pdk/bin/ciel" enable \
+    --pdk sky130 \
+    --pdk-root "$PDK_ROOT" \
+    0fe599b2afb6708d281543108caf8310912f54af
+
+ls -lh "$PDK_ROOT/$LIB_REL"
+```
+
+### 11.3. Ejecutar la síntesis
+
+Desde la raíz de `VLSI`, ejecuta:
+
+```bash
+podman --cgroup-manager=cgroupfs run --rm \
+    -v "$VLSI_ROOT:/work" \
+    -v "$PDK_ROOT:/pdk:ro" \
+    -w /work \
+    --entrypoint yosys \
+    "$IMAGE" \
+    -l build/post_sintesis/yosys.log \
+    -s build/post_sintesis/sintetizar.ys
+```
+
+Podman monta el repositorio en `/work` y el PDK en `/pdk`. Yosys lee los archivos RTL indicados en `sintetizar.ys`, selecciona `femto` como módulo superior, aplana la jerarquía y mapea los registros y la lógica combinacional a celdas SKY130. Cada ejecución vuelve a generar la netlist y el log en la copia local del repositorio.
+
+### 11.4. Verificar los archivos generados
+
+```bash
+ls -lh build/post_sintesis/femto_sky130.v build/post_sintesis/yosys.log
+grep -m 3 'sky130_fd_sc_hd__' build/post_sintesis/femto_sky130.v
+tail -n 12 build/post_sintesis/yosys.log
+```
+
+Al completar la síntesis, el log muestra `Dumping module` para `femto` y termina con `End of script`. El comando `grep` permite verificar que la netlist contiene instancias de celdas SKY130.
+
+| Archivo | Función |
+|---|---|
+| `build/post_sintesis/sintetizar.ys` | Script de entrada. Define las fuentes RTL, el módulo superior, la biblioteca y los pasos de síntesis. |
+| `build/post_sintesis/femto_sky130.v` | Netlist generada. Se utiliza como diseño bajo prueba en la simulación post-síntesis. |
+| `build/post_sintesis/yosys.log` | Registro de la ejecución. Incluye advertencias, conteo de celdas y área estimada. |
+
+Para comparar con el RTL, simula `femto_sky130.v` junto con los modelos Verilog de las celdas SKY130, el banco de pruebas y las memorias SPI externas. Usa el mismo firmware en ambas corridas para comparar las salidas en GTKWave. La netlist corresponde al módulo `femto` previo al layout. El archivo `tinytapeout/tt_um_femto.v` de la sección 9 corresponde al diseño fabricado.
+
+
 
 ## Referencias
 
