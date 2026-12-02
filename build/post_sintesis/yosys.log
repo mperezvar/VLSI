@@ -1,0 +1,2240 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Loaded SDC plugin
+
+-- Executing script file `build/post_sintesis/sintetizar.ys' --
+
+1. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/femtorv32_quark_un_irq.v
+Parsing Verilog input from `femtoRV/OpenLane/src/femtorv32_quark_un_irq.v' to AST representation.
+Generating RTLIL representation for module `\FemtoRV32'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/MappedSPIFlash.v
+Parsing Verilog input from `femtoRV/OpenLane/src/MappedSPIFlash.v' to AST representation.
+Generating RTLIL representation for module `\MappedSPIFlash'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/MappedSPIRAM.v
+Parsing Verilog input from `femtoRV/OpenLane/src/MappedSPIRAM.v' to AST representation.
+Generating RTLIL representation for module `\MappedSPIRAM'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/perip_uart.v
+Parsing Verilog input from `femtoRV/OpenLane/src/perip_uart.v' to AST representation.
+Generating RTLIL representation for module `\peripheral_uart'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/uart.v
+Parsing Verilog input from `femtoRV/OpenLane/src/uart.v' to AST representation.
+Generating RTLIL representation for module `\uart'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: femtoRV/OpenLane/src/femto.v
+Parsing Verilog input from `femtoRV/OpenLane/src/femto.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_femto'.
+Generating RTLIL representation for module `\femto'.
+Successfully finished Verilog frontend.
+
+7. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     \peripheral_uart
+Used module:         \uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+Parameter \freq_hz = 25000000
+Parameter \baud = 115200
+
+7.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+Parameter \freq_hz = 25000000
+Parameter \baud = 115200
+Generating RTLIL representation for module `$paramod$df55812022425781aef872d53070d057b210643d\uart'.
+Parameter \clk_freq = 27000000
+Parameter \baud = 115200
+
+7.3. Executing AST frontend in derive mode using pre-parsed AST for module `\peripheral_uart'.
+Parameter \clk_freq = 27000000
+Parameter \baud = 115200
+Generating RTLIL representation for module `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart'.
+
+7.4. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart
+Used module:         \uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+Parameter \freq_hz = 27000000
+Parameter \baud = 115200
+
+7.5. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+Parameter \freq_hz = 27000000
+Parameter \baud = 115200
+Generating RTLIL representation for module `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart'.
+
+7.6. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart
+Used module:         $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+
+7.7. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart
+Used module:         $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+Removing unused module `$paramod$df55812022425781aef872d53070d057b210643d\uart'.
+Removing unused module `\tt_um_femto'.
+Removing unused module `\uart'.
+Removing unused module `\peripheral_uart'.
+Removed 4 unused modules.
+
+8. Executing SYNTH pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart
+Used module:         $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \femto
+Used module:     $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart
+Used module:         $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart
+Used module:     \MappedSPIFlash
+Used module:     \MappedSPIRAM
+Used module:     \FemtoRV32
+Removed 0 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/perip_uart.v:50$291 in module $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/perip_uart.v:37$286 in module $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/perip_uart.v:28$283 in module $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.
+Marked 4 switch rules as full_case in process $proc$femtoRV/OpenLane/src/uart.v:124$309 in module $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.
+Marked 5 switch rules as full_case in process $proc$femtoRV/OpenLane/src/uart.v:66$301 in module $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/uart.v:34$296 in module $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femto.v:187$258 in module femto.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femto.v:173$257 in module femto.
+Removed 1 dead cases from process $proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208 in module MappedSPIRAM.
+Marked 6 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208 in module MappedSPIRAM.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIRAM.v:62$202 in module MappedSPIRAM.
+Marked 2 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198 in module MappedSPIRAM.
+Marked 5 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192 in module MappedSPIFlash.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIFlash.v:61$186 in module MappedSPIFlash.
+Marked 2 switch rules as full_case in process $proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182 in module MappedSPIFlash.
+Marked 2 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176 in module FemtoRV32.
+Marked 3 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:253$88 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:241$80 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53 in module FemtoRV32.
+Marked 1 switch rules as full_case in process $proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14 in module FemtoRV32.
+Removed a total of 1 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 17 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:20$294'.
+  Set init value: \uart_ctrl = 8'00000000
+Found init rule in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:19$293'.
+  Set init value: \d_in_uart = 8'00000000
+Found init rule in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:0$292'.
+  Set init value: \ledout = 1'0
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~65 debug messages>
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:20$294'.
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:19$293'.
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:0$292'.
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:50$291'.
+     1/1: $1\d_out[31:0]
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+     1/3: $0\uart_ctrl[7:0]
+     2/3: $0\d_in_uart[7:0]
+     3/3: $0\ledout[0:0]
+Creating decoders for process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:28$283'.
+     1/1: $1\s[1:0]
+Creating decoders for process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+     1/5: $0\txd_reg[7:0]
+     2/5: $0\tx_count16[3:0]
+     3/5: $0\tx_bitcount[3:0]
+     4/5: $0\uart_txd[0:0]
+     5/5: $0\tx_busy[0:0]
+Creating decoders for process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+     1/7: $0\rxd_reg[9:0]
+     2/7: $0\rx_bitcount[3:0]
+     3/7: $0\rx_count16[3:0]
+     4/7: $0\rx_busy[0:0]
+     5/7: $0\rx_avail[0:0]
+     6/7: $0\rx_error[0:0]
+     7/7: $0\rx_data[7:0]
+Creating decoders for process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:52$300'.
+Creating decoders for process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:34$296'.
+     1/1: $0\enable16_counter[15:0]
+Creating decoders for process `\femto.$proc$femtoRV/OpenLane/src/femto.v:187$258'.
+     1/1: $1\mem_rdata[31:0]
+Creating decoders for process `\femto.$proc$femtoRV/OpenLane/src/femto.v:173$257'.
+     1/1: $1\cs[6:0]
+Creating decoders for process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+     1/8: $0\wbusy[0:0]
+     2/8: $0\rcv_data[31:0]
+     3/8: $0\rcv_bitcount[5:0]
+     4/8: $0\cmd_addr[31:0]
+     5/8: $0\snd_bitcount[5:0]
+     6/8: $0\CS_N[0:0]
+     7/8: $0\rbusy[0:0]
+     8/8: $0\state[1:0]
+Creating decoders for process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:62$202'.
+     1/1: $0\CLK[0:0]
+Creating decoders for process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198'.
+     1/2: $0\div_counter[5:0]
+     2/2: $0\clk_div[0:0]
+Creating decoders for process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+     1/7: $0\rcv_data[31:0]
+     2/7: $0\rcv_bitcount[5:0]
+     3/7: $0\cmd_addr[31:0]
+     4/7: $0\snd_bitcount[5:0]
+     5/7: $0\CS_N[0:0]
+     6/7: $0\rbusy[0:0]
+     7/7: $0\state[2:0]
+Creating decoders for process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:61$186'.
+     1/1: $0\CLK[0:0]
+Creating decoders for process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182'.
+     1/2: $0\div_counter[5:0]
+     2/2: $0\clk_div[0:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+     1/8: $2\writeBack[0:0]
+     2/8: $2\aluWr[0:0]
+     3/8: $2\mem_rstrb[0:0]
+     4/8: $2\mem_addr[31:0]
+     5/8: $1\writeBack[0:0]
+     6/8: $1\aluWr[0:0]
+     7/8: $1\mem_rstrb[0:0]
+     8/8: $1\mem_addr[31:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+     1/10: $0\mem_wmask[3:0]
+     2/10: $0\mcause[0:0]
+     3/10: $0\mstatus[0:0]
+     4/10: $0\mtvec[23:0]
+     5/10: $0\mepc[23:0]
+     6/10: $0\instr[29:0]
+     7/10: $0\PC[23:0]
+     8/10: $0\rs2[31:0]
+     9/10: $0\rs1[31:0]
+    10/10: $0\state[3:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:253$88'.
+     1/1: $0\interrupt_request_sticky[0:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:241$80'.
+     1/1: $0\cycles[63:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53'.
+     1/2: $0\aluShamt[4:0]
+     2/2: $0\aluReg[31:0]
+Creating decoders for process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+     1/3: $1$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$23
+     2/3: $1$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_DATA[31:0]$22
+     3/3: $1$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_ADDR[4:0]$21
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.\d_out' from process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:50$291'.
+No latch inferred for signal `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.\s' from process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:28$283'.
+No latch inferred for signal `\femto.\mem_rdata' from process `\femto.$proc$femtoRV/OpenLane/src/femto.v:187$258'.
+No latch inferred for signal `\femto.\cs' from process `\femto.$proc$femtoRV/OpenLane/src/femto.v:173$257'.
+No latch inferred for signal `\FemtoRV32.\mem_addr' from process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+No latch inferred for signal `\FemtoRV32.\mem_rstrb' from process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+No latch inferred for signal `\FemtoRV32.\writeBack' from process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+No latch inferred for signal `\FemtoRV32.\aluWr' from process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.\ledout' using process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+  created $dff cell `$procdff$1001' with positive edge clock.
+Creating register for signal `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.\d_in_uart' using process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+  created $dff cell `$procdff$1002' with positive edge clock.
+Creating register for signal `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.\uart_ctrl' using process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+  created $dff cell `$procdff$1003' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\tx_busy' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+  created $dff cell `$procdff$1004' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\uart_txd' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+  created $dff cell `$procdff$1005' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\tx_bitcount' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+  created $dff cell `$procdff$1006' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\tx_count16' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+  created $dff cell `$procdff$1007' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\txd_reg' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+  created $dff cell `$procdff$1008' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_data' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1009' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_error' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1010' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_avail' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1011' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_busy' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1012' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_count16' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1013' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rx_bitcount' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1014' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\rxd_reg' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+  created $dff cell `$procdff$1015' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\uart_rxd1' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:52$300'.
+  created $dff cell `$procdff$1016' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\uart_rxd2' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:52$300'.
+  created $dff cell `$procdff$1017' with positive edge clock.
+Creating register for signal `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.\enable16_counter' using process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:34$296'.
+  created $dff cell `$procdff$1018' with positive edge clock.
+Creating register for signal `\MappedSPIRAM.\state' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1019' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\rbusy' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1020' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\CS_N' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1021' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\snd_bitcount' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1022' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\cmd_addr' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1023' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\rcv_bitcount' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1024' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\rcv_data' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1025' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\wbusy' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+  created $dff cell `$procdff$1026' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\CLK' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:62$202'.
+  created $dff cell `$procdff$1027' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\clk_div' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198'.
+  created $dff cell `$procdff$1028' with negative edge clock.
+Creating register for signal `\MappedSPIRAM.\div_counter' using process `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198'.
+  created $dff cell `$procdff$1029' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\state' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1030' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rbusy' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1031' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\CS_N' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1032' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\snd_bitcount' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1033' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\cmd_addr' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1034' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rcv_bitcount' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1035' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\rcv_data' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+  created $dff cell `$procdff$1036' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\CLK' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:61$186'.
+  created $dff cell `$procdff$1037' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\clk_div' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182'.
+  created $dff cell `$procdff$1038' with negative edge clock.
+Creating register for signal `\MappedSPIFlash.\div_counter' using process `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182'.
+  created $dff cell `$procdff$1039' with negative edge clock.
+Creating register for signal `\FemtoRV32.\mem_wmask' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1040' with positive edge clock.
+Creating register for signal `\FemtoRV32.\state' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1041' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs1' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1042' with positive edge clock.
+Creating register for signal `\FemtoRV32.\rs2' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1043' with positive edge clock.
+Creating register for signal `\FemtoRV32.\PC' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1044' with positive edge clock.
+Creating register for signal `\FemtoRV32.\instr' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1045' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mepc' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1046' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mtvec' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1047' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mstatus' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1048' with positive edge clock.
+Creating register for signal `\FemtoRV32.\mcause' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+  created $dff cell `$procdff$1049' with positive edge clock.
+Creating register for signal `\FemtoRV32.\interrupt_request_sticky' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:253$88'.
+  created $dff cell `$procdff$1050' with positive edge clock.
+Creating register for signal `\FemtoRV32.\cycles' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:241$80'.
+  created $dff cell `$procdff$1051' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluReg' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53'.
+  created $dff cell `$procdff$1052' with positive edge clock.
+Creating register for signal `\FemtoRV32.\aluShamt' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53'.
+  created $dff cell `$procdff$1053' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:116$1_EN' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+  created $dff cell `$procdff$1054' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_ADDR' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+  created $dff cell `$procdff$1055' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_DATA' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+  created $dff cell `$procdff$1056' with positive edge clock.
+Creating register for signal `\FemtoRV32.$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN' using process `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+  created $dff cell `$procdff$1057' with positive edge clock.
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:20$294'.
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:19$293'.
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:0$292'.
+Found and cleaned up 1 empty switch in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:50$291'.
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:50$291'.
+Found and cleaned up 1 empty switch in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:37$286'.
+Found and cleaned up 1 empty switch in `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:28$283'.
+Removing empty process `$paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.$proc$femtoRV/OpenLane/src/perip_uart.v:28$283'.
+Found and cleaned up 7 empty switches in `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+Removing empty process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:124$309'.
+Found and cleaned up 10 empty switches in `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+Removing empty process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:66$301'.
+Removing empty process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:52$300'.
+Found and cleaned up 2 empty switches in `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:34$296'.
+Removing empty process `$paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.$proc$femtoRV/OpenLane/src/uart.v:34$296'.
+Found and cleaned up 1 empty switch in `\femto.$proc$femtoRV/OpenLane/src/femto.v:187$258'.
+Removing empty process `femto.$proc$femtoRV/OpenLane/src/femto.v:187$258'.
+Found and cleaned up 1 empty switch in `\femto.$proc$femtoRV/OpenLane/src/femto.v:173$257'.
+Removing empty process `femto.$proc$femtoRV/OpenLane/src/femto.v:173$257'.
+Found and cleaned up 8 empty switches in `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+Removing empty process `MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:76$208'.
+Found and cleaned up 2 empty switches in `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:62$202'.
+Removing empty process `MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:62$202'.
+Found and cleaned up 2 empty switches in `\MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198'.
+Removing empty process `MappedSPIRAM.$proc$femtoRV/OpenLane/src/MappedSPIRAM.v:45$198'.
+Found and cleaned up 7 empty switches in `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+Removing empty process `MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:76$192'.
+Found and cleaned up 2 empty switches in `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:61$186'.
+Removing empty process `MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:61$186'.
+Found and cleaned up 2 empty switches in `\MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182'.
+Removing empty process `MappedSPIFlash.$proc$femtoRV/OpenLane/src/MappedSPIFlash.v:43$182'.
+Found and cleaned up 2 empty switches in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:453$176'.
+Found and cleaned up 9 empty switches in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:383$164'.
+Found and cleaned up 1 empty switch in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:253$88'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:253$88'.
+Found and cleaned up 1 empty switch in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:241$80'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:241$80'.
+Found and cleaned up 4 empty switches in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:167$53'.
+Found and cleaned up 1 empty switch in `\FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+Removing empty process `FemtoRV32.$proc$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:115$14'.
+Cleaned up 65 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.
+Optimizing module $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.
+<suppressed ~17 debug messages>
+Optimizing module femto.
+Optimizing module MappedSPIRAM.
+<suppressed ~18 debug messages>
+Optimizing module MappedSPIFlash.
+<suppressed ~16 debug messages>
+Optimizing module FemtoRV32.
+<suppressed ~32 debug messages>
+
+8.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$98ebefd4f3ce78b73da447c42dad1d2cc3e300e6\peripheral_uart.
+Deleting now unused module $paramod$1ff9e88c83222e524ee14446c2eb7f71f974bb2f\uart.
+Deleting now unused module MappedSPIRAM.
+Deleting now unused module MappedSPIFlash.
+Deleting now unused module FemtoRV32.
+<suppressed ~5 debug messages>
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~16 debug messages>
+
+8.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 26 unused cells and 375 unused wires.
+<suppressed ~34 debug messages>
+
+8.6. Executing CHECK pass (checking for obvious problems).
+Checking module femto...
+Warning: Wire femto.\CPU.interrupt_request is used but has no driver.
+Found and reported 1 problems.
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~147 debug messages>
+Removed a total of 49 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $flatten\per_uart.\uart0.$procmux$461: \per_uart.uart0.rx_busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\per_uart.\uart0.$procmux$457: \per_uart.uart0.rx_busy -> 1'1
+      Replacing known input bits on port A of cell $flatten\per_uart.\uart0.$procmux$454: \per_uart.uart0.rx_busy -> 1'1
+      Replacing known input bits on port B of cell $flatten\per_uart.\uart0.$procmux$464: \per_uart.uart0.rx_busy -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\CPU.$procmux$826.
+    dead port 2/2 on $mux $flatten\CPU.$procmux$833.
+    dead port 2/2 on $mux $flatten\CPU.$procmux$841.
+    dead port 2/2 on $mux $flatten\CPU.$procmux$850.
+Removed 4 multiplexer ports.
+<suppressed ~96 debug messages>
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+    New ctrl vector for $pmux cell $flatten\CPU.$procmux$822: $auto$opt_reduce.cc:134:opt_pmux$1066
+    New ctrl vector for $pmux cell $flatten\CPU.$procmux$846: $auto$opt_reduce.cc:134:opt_pmux$1068
+    Consolidated identical input bits for $mux cell $flatten\CPU.$procmux$993:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18
+      New ports: A=1'0, B=1'1, Y=$flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0]
+      New connections: $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [31:1] = { $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] $flatten\CPU.$0$memwr$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:118$2_EN[31:0]$18 [0] }
+  Optimizing cells in module \femto.
+Performed a total of 3 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~97 debug messages>
+
+8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+8.8. Executing FSM pass (extract and optimize FSM).
+
+8.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register femto.CPU.state.
+Found FSM state register femto.mapped_spi_flash.state.
+Found FSM state register femto.mapped_spi_ram.state.
+
+8.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\CPU.state' from module `\femto'.
+  found $dff cell for state register: $flatten\CPU.$procdff$1041
+  root of input selection tree: $flatten\CPU.$0\state[3:0]
+  found reset state: 4'1000 (guessed from mux tree)
+  found ctrl input: \resetn
+  found state code: 4'1000
+  found ctrl input: $flatten\CPU.$procmux$823_CMP
+  found ctrl input: $flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:251$86_Y
+  found ctrl input: $flatten\CPU.$procmux$847_CMP
+  found ctrl input: $flatten\CPU.$procmux$839_CMP
+  found state code: 4'0001
+  found ctrl input: $flatten\CPU.$logic_and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:435$175_Y
+  found ctrl input: \CPU.needToWait
+  found ctrl input: \CPU.mem_rbusy
+  found state code: 4'0100
+  found state code: 4'0010
+  found ctrl output: $flatten\CPU.$procmux$847_CMP
+  found ctrl output: $flatten\CPU.$procmux$839_CMP
+  found ctrl output: $flatten\CPU.$procmux$823_CMP
+  found ctrl output: $flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:251$86_Y
+  ctrl inputs: { \CPU.mem_rbusy \CPU.needToWait $flatten\CPU.$logic_and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:435$175_Y \resetn }
+  ctrl outputs: { $flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:251$86_Y $flatten\CPU.$0\state[3:0] $flatten\CPU.$procmux$823_CMP $flatten\CPU.$procmux$839_CMP $flatten\CPU.$procmux$847_CMP }
+  transition:     4'1000 4'---0 ->     4'1000 8'01000100
+  transition:     4'1000 4'--01 ->     4'1000 8'01000100
+  transition:     4'1000 4'--11 ->     4'0001 8'00001100
+  transition:     4'0100 4'---0 ->     4'1000 8'11000000
+  transition:     4'0100 4'-0-1 ->     4'0001 8'10001000
+  transition:     4'0100 4'-1-1 ->     4'1000 8'11000000
+  transition:     4'0010 4'---0 ->     4'1000 8'01000001
+  transition:     4'0010 4'0--1 ->     4'0100 8'00100001
+  transition:     4'0010 4'1--1 ->     4'0010 8'00010001
+  transition:     4'0001 4'---0 ->     4'1000 8'01000010
+  transition:     4'0001 4'---1 ->     4'0010 8'00010010
+Extracting FSM `\mapped_spi_flash.state' from module `\femto'.
+  found $dff cell for state register: $flatten\mapped_spi_flash.$procdff$1030
+  root of input selection tree: $flatten\mapped_spi_flash.$0\state[2:0]
+  found reset state: 3'000 (guessed from mux tree)
+  found ctrl input: \resetn
+  found state code: 3'000
+  found ctrl input: $flatten\mapped_spi_flash.$procmux$703_CMP
+  found ctrl input: $flatten\mapped_spi_flash.$procmux$720_CMP
+  found ctrl input: $flatten\mapped_spi_flash.$procmux$737_CMP
+  found ctrl input: $flatten\mapped_spi_flash.$procmux$721_CMP
+  found ctrl input: \mapped_spi_flash.clk_div
+  found ctrl input: $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:127$196_Y
+  found state code: 3'011
+  found ctrl input: $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:111$194_Y
+  found state code: 3'010
+  found ctrl input: \mapped_spi_flash.rstrb
+  found state code: 3'001
+  found ctrl output: $flatten\mapped_spi_flash.$procmux$737_CMP
+  found ctrl output: $flatten\mapped_spi_flash.$procmux$721_CMP
+  found ctrl output: $flatten\mapped_spi_flash.$procmux$720_CMP
+  found ctrl output: $flatten\mapped_spi_flash.$procmux$703_CMP
+  ctrl inputs: { \mapped_spi_flash.rstrb \mapped_spi_flash.clk_div $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:111$194_Y $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:127$196_Y \resetn }
+  ctrl outputs: { $flatten\mapped_spi_flash.$0\state[2:0] $flatten\mapped_spi_flash.$procmux$703_CMP $flatten\mapped_spi_flash.$procmux$720_CMP $flatten\mapped_spi_flash.$procmux$721_CMP $flatten\mapped_spi_flash.$procmux$737_CMP }
+  transition:      3'000 5'----0 ->      3'000 7'0000010
+  transition:      3'000 5'----1 ->      3'001 7'0010010
+  transition:      3'010 5'----0 ->      3'000 7'0000100
+  transition:      3'010 5'-0--1 ->      3'010 7'0100100
+  transition:      3'010 5'-10-1 ->      3'010 7'0100100
+  transition:      3'010 5'-11-1 ->      3'011 7'0110100
+  transition:      3'001 5'----0 ->      3'000 7'0000001
+  transition:      3'001 5'0---1 ->      3'001 7'0010001
+  transition:      3'001 5'1---1 ->      3'010 7'0100001
+  transition:      3'011 5'----0 ->      3'000 7'0001000
+  transition:      3'011 5'-0--1 ->      3'011 7'0111000
+  transition:      3'011 5'-1-01 ->      3'011 7'0111000
+  transition:      3'011 5'-1-11 ->      3'000 7'0001000
+Extracting FSM `\mapped_spi_ram.state' from module `\femto'.
+  found $dff cell for state register: $flatten\mapped_spi_ram.$procdff$1019
+  root of input selection tree: $flatten\mapped_spi_ram.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \resetn
+  found state code: 2'00
+  found ctrl input: $flatten\mapped_spi_ram.$procmux$568_CMP
+  found ctrl input: $flatten\mapped_spi_ram.$procmux$597_CMP
+  found ctrl input: $flatten\mapped_spi_ram.$procmux$557_CMP
+  found ctrl input: $flatten\mapped_spi_ram.$procmux$558_CMP
+  found ctrl input: \mapped_spi_ram.CLK
+  found ctrl input: $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:134$212_Y
+  found state code: 2'11
+  found ctrl input: $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:121$210_Y
+  found state code: 2'10
+  found ctrl input: \mapped_spi_ram.rd
+  found ctrl input: \mapped_spi_ram.wr
+  found state code: 2'01
+  found ctrl output: $flatten\mapped_spi_ram.$procmux$597_CMP
+  found ctrl output: $flatten\mapped_spi_ram.$procmux$568_CMP
+  found ctrl output: $flatten\mapped_spi_ram.$procmux$558_CMP
+  found ctrl output: $flatten\mapped_spi_ram.$procmux$557_CMP
+  ctrl inputs: { \mapped_spi_ram.rd \mapped_spi_ram.wr \mapped_spi_ram.CLK $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:121$210_Y $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:134$212_Y \resetn }
+  ctrl outputs: { $flatten\mapped_spi_ram.$0\state[1:0] $flatten\mapped_spi_ram.$procmux$557_CMP $flatten\mapped_spi_ram.$procmux$558_CMP $flatten\mapped_spi_ram.$procmux$568_CMP $flatten\mapped_spi_ram.$procmux$597_CMP }
+  transition:       2'00 6'-----0 ->       2'00 6'000100
+  transition:       2'00 6'-----1 ->       2'01 6'010100
+  transition:       2'10 6'-----0 ->       2'00 6'000001
+  transition:       2'10 6'--0--1 ->       2'10 6'100001
+  transition:       2'10 6'--10-1 ->       2'10 6'100001
+  transition:       2'10 6'--11-1 ->       2'11 6'110001
+  transition:       2'01 6'-----0 ->       2'00 6'001000
+  transition:       2'01 6'00---1 ->       2'01 6'011000
+  transition:       2'01 6'01---1 ->       2'10 6'101000
+  transition:       2'01 6'1----1 ->       2'10 6'101000
+  transition:       2'11 6'-----0 ->       2'00 6'000010
+  transition:       2'11 6'--0--1 ->       2'11 6'110010
+  transition:       2'11 6'--1-01 ->       2'11 6'110010
+  transition:       2'11 6'--1-11 ->       2'00 6'000010
+
+8.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\mapped_spi_ram.state$1081' from module `\femto'.
+Optimizing FSM `$fsm$\mapped_spi_flash.state$1075' from module `\femto'.
+Optimizing FSM `$fsm$\CPU.state$1069' from module `\femto'.
+
+8.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 35 unused cells and 35 unused wires.
+<suppressed ~36 debug messages>
+
+8.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\CPU.state$1069' from module `\femto'.
+  Removing unused output signal $flatten\CPU.$0\state[3:0] [0].
+  Removing unused output signal $flatten\CPU.$0\state[3:0] [1].
+  Removing unused output signal $flatten\CPU.$0\state[3:0] [2].
+  Removing unused output signal $flatten\CPU.$0\state[3:0] [3].
+Optimizing FSM `$fsm$\mapped_spi_flash.state$1075' from module `\femto'.
+  Removing unused output signal $flatten\mapped_spi_flash.$0\state[2:0] [0].
+  Removing unused output signal $flatten\mapped_spi_flash.$0\state[2:0] [1].
+  Removing unused output signal $flatten\mapped_spi_flash.$0\state[2:0] [2].
+Optimizing FSM `$fsm$\mapped_spi_ram.state$1081' from module `\femto'.
+  Removing unused output signal $flatten\mapped_spi_ram.$0\state[1:0] [0].
+  Removing unused output signal $flatten\mapped_spi_ram.$0\state[1:0] [1].
+
+8.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\CPU.state$1069' from module `\femto' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  1000 -> ---1
+  0100 -> --1-
+  0010 -> -1--
+  0001 -> 1---
+Recoding FSM `$fsm$\mapped_spi_flash.state$1075' from module `\femto' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ---1
+  010 -> --1-
+  001 -> -1--
+  011 -> 1---
+Recoding FSM `$fsm$\mapped_spi_ram.state$1081' from module `\femto' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+8.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\CPU.state$1069' from module `femto':
+-------------------------------------
+
+  Information on FSM $fsm$\CPU.state$1069 (\CPU.state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \resetn
+    1: $flatten\CPU.$logic_and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:435$175_Y
+    2: \CPU.needToWait
+    3: \CPU.mem_rbusy
+
+  Output signals:
+    0: $flatten\CPU.$procmux$847_CMP
+    1: $flatten\CPU.$procmux$839_CMP
+    2: $flatten\CPU.$procmux$823_CMP
+    3: $flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:251$86_Y
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'---0   ->     0 4'0100
+      1:     0 4'--01   ->     0 4'0100
+      2:     0 4'--11   ->     3 4'0100
+      3:     1 4'---0   ->     0 4'1000
+      4:     1 4'-1-1   ->     0 4'1000
+      5:     1 4'-0-1   ->     3 4'1000
+      6:     2 4'---0   ->     0 4'0001
+      7:     2 4'0--1   ->     1 4'0001
+      8:     2 4'1--1   ->     2 4'0001
+      9:     3 4'---0   ->     0 4'0010
+     10:     3 4'---1   ->     2 4'0010
+
+-------------------------------------
+
+FSM `$fsm$\mapped_spi_flash.state$1075' from module `femto':
+-------------------------------------
+
+  Information on FSM $fsm$\mapped_spi_flash.state$1075 (\mapped_spi_flash.state):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \resetn
+    1: $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:127$196_Y
+    2: $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:111$194_Y
+    3: \mapped_spi_flash.clk_div
+    4: \mapped_spi_flash.rstrb
+
+  Output signals:
+    0: $flatten\mapped_spi_flash.$procmux$737_CMP
+    1: $flatten\mapped_spi_flash.$procmux$721_CMP
+    2: $flatten\mapped_spi_flash.$procmux$720_CMP
+    3: $flatten\mapped_spi_flash.$procmux$703_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'----0   ->     0 4'0010
+      1:     0 5'----1   ->     2 4'0010
+      2:     1 5'----0   ->     0 4'0100
+      3:     1 5'-10-1   ->     1 4'0100
+      4:     1 5'-0--1   ->     1 4'0100
+      5:     1 5'-11-1   ->     3 4'0100
+      6:     2 5'----0   ->     0 4'0001
+      7:     2 5'1---1   ->     1 4'0001
+      8:     2 5'0---1   ->     2 4'0001
+      9:     3 5'----0   ->     0 4'1000
+     10:     3 5'-1-11   ->     0 4'1000
+     11:     3 5'-1-01   ->     3 4'1000
+     12:     3 5'-0--1   ->     3 4'1000
+
+-------------------------------------
+
+FSM `$fsm$\mapped_spi_ram.state$1081' from module `femto':
+-------------------------------------
+
+  Information on FSM $fsm$\mapped_spi_ram.state$1081 (\mapped_spi_ram.state):
+
+  Number of input signals:    6
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \resetn
+    1: $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:134$212_Y
+    2: $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:121$210_Y
+    3: \mapped_spi_ram.CLK
+    4: \mapped_spi_ram.wr
+    5: \mapped_spi_ram.rd
+
+  Output signals:
+    0: $flatten\mapped_spi_ram.$procmux$597_CMP
+    1: $flatten\mapped_spi_ram.$procmux$568_CMP
+    2: $flatten\mapped_spi_ram.$procmux$558_CMP
+    3: $flatten\mapped_spi_ram.$procmux$557_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'-----0   ->     0 4'0100
+      1:     0 6'-----1   ->     2 4'0100
+      2:     1 6'-----0   ->     0 4'0001
+      3:     1 6'--10-1   ->     1 4'0001
+      4:     1 6'--0--1   ->     1 4'0001
+      5:     1 6'--11-1   ->     3 4'0001
+      6:     2 6'-----0   ->     0 4'1000
+      7:     2 6'01---1   ->     1 4'1000
+      8:     2 6'1----1   ->     1 4'1000
+      9:     2 6'00---1   ->     2 4'1000
+     10:     3 6'-----0   ->     0 4'0010
+     11:     3 6'--1-11   ->     0 4'0010
+     12:     3 6'--1-01   ->     3 4'0010
+     13:     3 6'--0--1   ->     3 4'0010
+
+-------------------------------------
+
+8.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\CPU.state$1069' from module `\femto'.
+Mapping FSM `$fsm$\mapped_spi_flash.state$1075' from module `\femto'.
+Mapping FSM `$fsm$\mapped_spi_ram.state$1081' from module `\femto'.
+
+8.9. Executing OPT pass (performing simple optimizations).
+
+8.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~6 debug messages>
+
+8.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+8.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~94 debug messages>
+
+8.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1018 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$534_Y [0], Q = \per_uart.uart0.enable16_counter [0], rval = 1'1).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1018 ($dff) from module femto (D = $flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297_Y [15:1], Q = \per_uart.uart0.enable16_counter [15:1], rval = 15'000000000000110).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1015 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$426_Y, Q = \per_uart.uart0.rxd_reg, rval = 10'0000000000).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1014 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$438_Y, Q = \per_uart.uart0.rx_bitcount, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1227 ($sdff) from module femto (D = $flatten\per_uart.\uart0.$procmux$436_Y, Q = \per_uart.uart0.rx_bitcount).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1013 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$448_Y, Q = \per_uart.uart0.rx_count16, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1235 ($sdff) from module femto (D = $flatten\per_uart.\uart0.$procmux$446_Y, Q = \per_uart.uart0.rx_count16).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1012 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$468_Y, Q = \per_uart.uart0.rx_busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1241 ($sdff) from module femto (D = $flatten\per_uart.\uart0.$procmux$466_Y, Q = \per_uart.uart0.rx_busy).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1011 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$489_Y, Q = \per_uart.uart0.rx_avail, rval = 1'0).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1010 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$510_Y, Q = \per_uart.uart0.rx_error, rval = 1'0).
+Adding EN signal on $flatten\per_uart.\uart0.$procdff$1009 ($dff) from module femto (D = \per_uart.uart0.rxd_reg [8:1], Q = \per_uart.uart0.rx_data).
+Adding EN signal on $flatten\per_uart.\uart0.$procdff$1008 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$349_Y, Q = \per_uart.uart0.txd_reg).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1007 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$356_Y, Q = \per_uart.uart0.tx_count16, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:266:slice$1251 ($sdff) from module femto (D = $flatten\per_uart.\uart0.$procmux$356_Y, Q = \per_uart.uart0.tx_count16).
+Adding EN signal on $flatten\per_uart.\uart0.$procdff$1006 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$374_Y, Q = \per_uart.uart0.tx_bitcount).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1005 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$390_Y, Q = \per_uart.uart0.uart_txd, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1256 ($sdff) from module femto (D = $flatten\per_uart.\uart0.$procmux$386_Y, Q = \per_uart.uart0.uart_txd).
+Adding SRST signal on $flatten\per_uart.\uart0.$procdff$1004 ($dff) from module femto (D = $flatten\per_uart.\uart0.$procmux$408_Y, Q = \per_uart.uart0.tx_busy, rval = 1'0).
+Adding SRST signal on $flatten\per_uart.$procdff$1003 ($dff) from module femto (D = $flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:44$290_Y, Q = \per_uart.uart_ctrl, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1263 ($sdff) from module femto (D = \CPU.rs2 [7:0], Q = \per_uart.uart_ctrl).
+Adding SRST signal on $flatten\per_uart.$procdff$1002 ($dff) from module femto (D = $flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:43$288_Y, Q = \per_uart.d_in_uart, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1265 ($sdff) from module femto (D = \CPU.rs2 [7:0], Q = \per_uart.d_in_uart).
+Adding EN signal on $flatten\per_uart.$procdff$1001 ($dff) from module femto (D = \per_uart.uart_ctrl [2], Q = \per_uart.ledout).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1029 ($dff) from module femto (D = $flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201_Y [5:0], Q = \mapped_spi_ram.div_counter, rval = 6'000000).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1027 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$679_Y, Q = \mapped_spi_ram.CLK, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1273 ($sdff) from module femto (D = $flatten\mapped_spi_ram.$not$femtoRV/OpenLane/src/MappedSPIRAM.v:68$207_Y, Q = \mapped_spi_ram.CLK).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1026 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$556_Y, Q = \mapped_spi_ram.wbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1275 ($sdff) from module femto (D = $flatten\mapped_spi_ram.$procmux$556_Y, Q = \mapped_spi_ram.wbusy).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1025 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$567_Y, Q = \mapped_spi_ram.rcv_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1283 ($sdff) from module femto (D = { \mapped_spi_ram.rcv_data [30:0] \spi_miso_ram }, Q = \mapped_spi_ram.rcv_data).
+Adding EN signal on $flatten\mapped_spi_ram.$procdff$1024 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$577_Y, Q = \mapped_spi_ram.rcv_bitcount).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1023 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$596_Y, Q = \mapped_spi_ram.cmd_addr, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1300 ($sdff) from module femto (D = $flatten\mapped_spi_ram.$procmux$596_Y, Q = \mapped_spi_ram.cmd_addr).
+Adding EN signal on $flatten\mapped_spi_ram.$procdff$1022 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$614_Y, Q = \mapped_spi_ram.snd_bitcount).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1021 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$635_Y, Q = \mapped_spi_ram.CS_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1323 ($sdff) from module femto (D = $flatten\mapped_spi_ram.$procmux$635_Y, Q = \mapped_spi_ram.CS_N).
+Adding SRST signal on $flatten\mapped_spi_ram.$procdff$1020 ($dff) from module femto (D = $flatten\mapped_spi_ram.$procmux$649_Y, Q = \mapped_spi_ram.rbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1331 ($sdff) from module femto (D = $flatten\mapped_spi_ram.$procmux$649_Y, Q = \mapped_spi_ram.rbusy).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1039 ($dff) from module femto (D = $flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185_Y [5:0], Q = \mapped_spi_flash.div_counter, rval = 6'000000).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1038 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$816_Y, Q = \mapped_spi_flash.clk_div, rval = 1'0).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1037 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$804_Y, Q = \mapped_spi_flash.CLK, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1345 ($sdff) from module femto (D = $flatten\mapped_spi_flash.$not$femtoRV/OpenLane/src/MappedSPIFlash.v:67$191_Y, Q = \mapped_spi_flash.CLK).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1036 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$702_Y, Q = \mapped_spi_flash.rcv_data, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1347 ($sdff) from module femto (D = { \mapped_spi_flash.rcv_data [30:0] \spi_miso }, Q = \mapped_spi_flash.rcv_data).
+Adding EN signal on $flatten\mapped_spi_flash.$procdff$1035 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$713_Y, Q = \mapped_spi_flash.rcv_bitcount).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1034 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$732_Y, Q = \mapped_spi_flash.cmd_addr, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1366 ($sdff) from module femto (D = $flatten\mapped_spi_flash.$procmux$732_Y, Q = \mapped_spi_flash.cmd_addr).
+Adding EN signal on $flatten\mapped_spi_flash.$procdff$1033 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$748_Y, Q = \mapped_spi_flash.snd_bitcount).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1032 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$764_Y, Q = \mapped_spi_flash.CS_N, rval = 1'1).
+Adding EN signal on $auto$ff.cc:266:slice$1389 ($sdff) from module femto (D = $flatten\mapped_spi_flash.$procmux$764_Y, Q = \mapped_spi_flash.CS_N).
+Adding SRST signal on $flatten\mapped_spi_flash.$procdff$1031 ($dff) from module femto (D = $flatten\mapped_spi_flash.$procmux$776_Y, Q = \mapped_spi_flash.rbusy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1397 ($sdff) from module femto (D = $flatten\mapped_spi_flash.$procmux$776_Y, Q = \mapped_spi_flash.rbusy).
+Adding SRST signal on $flatten\CPU.$procdff$1053 ($dff) from module femto (D = $flatten\CPU.$procmux$978_Y, Q = \CPU.aluShamt, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:266:slice$1405 ($sdff) from module femto (D = $flatten\CPU.$procmux$978_Y, Q = \CPU.aluShamt).
+Adding SRST signal on $flatten\CPU.$procdff$1052 ($dff) from module femto (D = $flatten\CPU.$procmux$987_Y, Q = \CPU.aluReg, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1413 ($sdff) from module femto (D = $flatten\CPU.$procmux$987_Y, Q = \CPU.aluReg).
+Adding SRST signal on $flatten\CPU.$procdff$1051 ($dff) from module femto (D = $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:243$82_Y, Q = \CPU.cycles, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\CPU.$procdff$1050 ($dff) from module femto (D = $flatten\CPU.$or$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:255$92_Y, Q = \CPU.interrupt_request_sticky, rval = 1'0).
+Adding SRST signal on $flatten\CPU.$procdff$1049 ($dff) from module femto (D = $flatten\CPU.$procmux$878_Y, Q = \CPU.mcause, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1423 ($sdff) from module femto (D = $flatten\CPU.$procmux$876_Y, Q = \CPU.mcause).
+Adding SRST signal on $flatten\CPU.$procdff$1048 ($dff) from module femto (D = $flatten\CPU.$procmux$889_Y, Q = \CPU.mstatus, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1429 ($sdff) from module femto (D = \CPU.CSR_write [3], Q = \CPU.mstatus).
+Adding SRST signal on $flatten\CPU.$procdff$1047 ($dff) from module femto (D = $flatten\CPU.$procmux$900_Y, Q = \CPU.mtvec, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1433 ($sdff) from module femto (D = \CPU.CSR_write [23:0], Q = \CPU.mtvec).
+Adding SRST signal on $flatten\CPU.$procdff$1046 ($dff) from module femto (D = $flatten\CPU.$procmux$910_Y, Q = \CPU.mepc, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1437 ($sdff) from module femto (D = \CPU.PC_new, Q = \CPU.mepc).
+Adding SRST signal on $flatten\CPU.$procdff$1045 ($dff) from module femto (D = $flatten\CPU.$procmux$920_Y, Q = \CPU.instr, rval = 30'000000000000000000000000000100).
+Adding EN signal on $auto$ff.cc:266:slice$1441 ($sdff) from module femto (D = \CPU.mem_rdata [31:2], Q = \CPU.instr).
+Adding SRST signal on $flatten\CPU.$procdff$1044 ($dff) from module femto (D = $flatten\CPU.$procmux$930_Y, Q = \CPU.PC, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1447 ($sdff) from module femto (D = $flatten\CPU.$procmux$928_Y, Q = \CPU.PC).
+Adding SRST signal on $flatten\CPU.$procdff$1043 ($dff) from module femto (D = $flatten\CPU.$procmux$940_Y, Q = \CPU.rs2, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1449 ($sdff) from module femto (D = $flatten\CPU.$memrd$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:407$168_DATA, Q = \CPU.rs2).
+Adding SRST signal on $flatten\CPU.$procdff$1042 ($dff) from module femto (D = $flatten\CPU.$procmux$950_Y, Q = \CPU.rs1, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1455 ($sdff) from module femto (D = $flatten\CPU.$memrd$\registerFile$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:406$167_DATA, Q = \CPU.rs1).
+Adding SRST signal on $flatten\CPU.$procdff$1040 ($dff) from module femto (D = $flatten\CPU.$and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:414$169_Y, Q = \CPU.mem_wmask, rval = 4'0000).
+
+8.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 87 unused cells and 115 unused wires.
+<suppressed ~88 debug messages>
+
+8.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~15 debug messages>
+
+8.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~75 debug messages>
+
+8.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+8.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+8.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+8.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.9.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.9.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.9.23. Finished OPT passes. (There is nothing left to do.)
+
+8.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 27 address bits (of 32) from memory init port femto.$flatten\CPU.$auto$proc_memwr.cc:45:proc_memwr$1058 (CPU.registerFile).
+Removed top 6 bits (of 7) from port B of cell femto.$procmux$541_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell femto.$procmux$542_CMP0 ($eq).
+Removed top 15 bits (of 16) from port B of cell femto.$procmux$546_CMP0 ($eq).
+Removed top 9 bits (of 16) from port B of cell femto.$procmux$547_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1103 ($eq).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1230 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1120 ($eq).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1094 ($eq).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$procmux$846 ($mux).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1149 ($eq).
+Removed top 2 bits (of 4) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:354$151 ($mux).
+Removed top 1 bits (of 2) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:316$138 ($eq).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:299$133 ($mux).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:298$129 ($mux).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:284$120 ($mux).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$119 ($mux).
+Removed top 8 bits (of 32) from port Y of cell femto.$flatten\CPU.$and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$118 ($and).
+Removed top 8 bits (of 32) from port A of cell femto.$flatten\CPU.$and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$118 ($and).
+Removed top 8 bits (of 32) from port B of cell femto.$flatten\CPU.$and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$118 ($and).
+Removed top 8 bits (of 32) from port Y of cell femto.$flatten\CPU.$not$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$117 ($not).
+Removed top 8 bits (of 32) from port A of cell femto.$flatten\CPU.$not$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$117 ($not).
+Removed top 8 bits (of 32) from port Y of cell femto.$flatten\CPU.$or$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:284$115 ($or).
+Removed top 8 bits (of 32) from port A of cell femto.$flatten\CPU.$or$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:284$115 ($or).
+Removed top 8 bits (of 32) from port B of cell femto.$flatten\CPU.$or$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:284$115 ($or).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:281$113 ($mux).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:274$105 ($mux).
+Removed top 8 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:273$102 ($mux).
+Removed top 28 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:272$100 ($mux).
+Removed top 2 bits (of 12) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:265$97 ($eq).
+Removed top 2 bits (of 12) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:264$96 ($eq).
+Removed top 2 bits (of 12) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:263$95 ($eq).
+Removed top 2 bits (of 12) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:262$94 ($eq).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:243$82 ($add).
+Removed top 19 bits (of 24) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:223$78 ($mux).
+Removed top 29 bits (of 32) from port B of cell femto.$flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:211$74 ($add).
+Removed top 8 bits (of 32) from port Y of cell femto.$flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:211$74 ($add).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56 ($sub).
+Removed top 27 bits (of 32) from port Y of cell femto.$flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56 ($sub).
+Removed top 31 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:159$39 ($mux).
+Removed top 31 bits (of 32) from mux cell femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:158$37 ($mux).
+Removed top 32 bits (of 33) from port B of cell femto.$flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$30 ($add).
+Removed top 1 bits (of 33) from port B of cell femto.$flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$29 ($add).
+Removed top 2 bits (of 5) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:98$11 ($eq).
+Removed top 1 bits (of 5) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:97$10 ($eq).
+Removed top 1 bits (of 5) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:93$7 ($eq).
+Removed top 1 bits (of 5) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:92$6 ($eq).
+Removed top 2 bits (of 5) from port B of cell femto.$flatten\CPU.$eq$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:91$5 ($eq).
+Removed top 7 bits (of 8) from port A of cell femto.$flatten\CPU.$shl$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:78$3 ($shl).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1186 ($eq).
+Removed top 2 bits (of 3) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1199 ($eq).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:138$213 ($sub).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:125$211 ($sub).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:121$210 ($eq).
+Removed top 4 bits (of 6) from port B of cell femto.$flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:67$205 ($eq).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:67$204 ($eq).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201 ($add).
+Removed top 26 bits (of 32) from port Y of cell femto.$flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201 ($add).
+Removed top 30 bits (of 32) from port B of cell femto.$flatten\mapped_spi_ram.$ge$femtoRV/OpenLane/src/MappedSPIRAM.v:51$200 ($ge).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1166 ($eq).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1232 ($ne).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:131$197 ($sub).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:116$195 ($sub).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:111$194 ($eq).
+Removed top 4 bits (of 6) from port B of cell femto.$flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:66$189 ($eq).
+Removed top 5 bits (of 6) from port B of cell femto.$flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:66$188 ($eq).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185 ($add).
+Removed top 26 bits (of 32) from port Y of cell femto.$flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185 ($add).
+Removed top 30 bits (of 32) from port B of cell femto.$flatten\mapped_spi_flash.$ge$femtoRV/OpenLane/src/MappedSPIFlash.v:49$184 ($ge).
+Removed top 1 bits (of 3) from port B of cell femto.$auto$fsm_map.cc:77:implement_pattern_cache$1190 ($eq).
+Removed top 1 bits (of 3) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1408 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1375 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1363 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1359 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1307 ($ne).
+Removed top 1 bits (of 2) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1297 ($ne).
+Removed top 2 bits (of 3) from port B of cell femto.$auto$opt_dff.cc:195:make_patterns_logic$1280 ($ne).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297 ($sub).
+Removed top 16 bits (of 32) from port Y of cell femto.$flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297 ($sub).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304 ($add).
+Removed top 28 bits (of 32) from port Y of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304 ($add).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:93$306 ($add).
+Removed top 28 bits (of 32) from port Y of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:93$306 ($add).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312 ($add).
+Removed top 28 bits (of 32) from port Y of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312 ($add).
+Removed top 31 bits (of 32) from port B of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:142$315 ($add).
+Removed top 28 bits (of 32) from port Y of cell femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:142$315 ($add).
+Removed top 15 bits (of 16) from mux cell femto.$flatten\per_uart.\uart0.$procmux$534 ($mux).
+Removed top 4 bits (of 8) from FF cell femto.$auto$ff.cc:266:slice$1264 ($sdffe).
+Removed top 1 bits (of 5) from port B of cell femto.$flatten\per_uart.$procmux$335_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell femto.$flatten\per_uart.$procmux$322_CMP0 ($eq).
+Removed top 22 bits (of 32) from mux cell femto.$flatten\per_uart.$procmux$320 ($pmux).
+Removed top 1 bits (of 2) from mux cell femto.$flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:30$284 ($mux).
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$2\mem_addr[31:0].
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$and$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$118_Y.
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$not$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$117_Y.
+Removed top 27 bits (of 32) from wire femto.$flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56_Y.
+Removed top 31 bits (of 32) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:158$37_Y.
+Removed top 31 bits (of 32) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:159$39_Y.
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:285$119_Y.
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:298$129_Y.
+Removed top 8 bits (of 32) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:299$133_Y.
+Removed top 2 bits (of 4) from wire femto.$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:354$151_Y.
+Removed top 26 bits (of 32) from wire femto.$flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185_Y.
+Removed top 26 bits (of 32) from wire femto.$flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201_Y.
+Removed top 1 bits (of 2) from wire femto.$flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:30$284_Y.
+Removed top 28 bits (of 32) from wire femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312_Y.
+Removed top 28 bits (of 32) from wire femto.$flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304_Y.
+Removed top 15 bits (of 16) from wire femto.$flatten\per_uart.\uart0.$procmux$534_Y.
+Removed top 16 bits (of 32) from wire femto.$flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297_Y.
+Removed top 22 bits (of 32) from wire femto.uart_dout.
+
+8.11. Executing PEEPOPT pass (run peephole optimizers).
+
+8.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+8.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module femto:
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:141$27 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$29 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$30 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:211$74 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$77 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:222$79 ($add).
+  creating $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:243$82 ($add).
+  creating $macc model for $flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56 ($sub).
+  creating $macc model for $flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185 ($add).
+  creating $macc model for $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:116$195 ($sub).
+  creating $macc model for $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:131$197 ($sub).
+  creating $macc model for $flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201 ($add).
+  creating $macc model for $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:125$211 ($sub).
+  creating $macc model for $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:138$213 ($sub).
+  creating $macc model for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312 ($add).
+  creating $macc model for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:142$315 ($add).
+  creating $macc model for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304 ($add).
+  creating $macc model for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:93$306 ($add).
+  creating $macc model for $flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297 ($sub).
+  merging $macc model for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$29 into $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$30.
+  creating $alu model for $macc $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:93$306.
+  creating $alu model for $macc $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304.
+  creating $alu model for $macc $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:142$315.
+  creating $alu model for $macc $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312.
+  creating $alu model for $macc $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:138$213.
+  creating $alu model for $macc $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:125$211.
+  creating $alu model for $macc $flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201.
+  creating $alu model for $macc $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:131$197.
+  creating $alu model for $macc $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:116$195.
+  creating $alu model for $macc $flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185.
+  creating $alu model for $macc $flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:243$82.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:222$79.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$77.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:211$74.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$30.
+  creating $alu model for $macc $flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297.
+  creating $alu model for $macc $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:141$27.
+  creating $alu model for $flatten\mapped_spi_flash.$ge$femtoRV/OpenLane/src/MappedSPIFlash.v:49$184 ($ge): new $alu
+  creating $alu model for $flatten\mapped_spi_ram.$ge$femtoRV/OpenLane/src/MappedSPIRAM.v:51$200 ($ge): new $alu
+  creating $alu model for $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:66$189 ($eq): merged with $flatten\mapped_spi_flash.$ge$femtoRV/OpenLane/src/MappedSPIFlash.v:49$184.
+  creating $alu model for $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:67$205 ($eq): merged with $flatten\mapped_spi_ram.$ge$femtoRV/OpenLane/src/MappedSPIRAM.v:51$200.
+  creating $alu cell for $flatten\mapped_spi_ram.$ge$femtoRV/OpenLane/src/MappedSPIRAM.v:51$200, $flatten\mapped_spi_ram.$eq$femtoRV/OpenLane/src/MappedSPIRAM.v:67$205: $auto$alumacc.cc:485:replace_alu$1484
+  creating $alu cell for $flatten\mapped_spi_flash.$ge$femtoRV/OpenLane/src/MappedSPIFlash.v:49$184, $flatten\mapped_spi_flash.$eq$femtoRV/OpenLane/src/MappedSPIFlash.v:66$189: $auto$alumacc.cc:485:replace_alu$1493
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:141$27: $auto$alumacc.cc:485:replace_alu$1502
+  creating $alu cell for $flatten\per_uart.\uart0.$sub$femtoRV/OpenLane/src/uart.v:39$297: $auto$alumacc.cc:485:replace_alu$1505
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:145$30: $auto$alumacc.cc:485:replace_alu$1508
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:211$74: $auto$alumacc.cc:485:replace_alu$1511
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$77: $auto$alumacc.cc:485:replace_alu$1514
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:222$79: $auto$alumacc.cc:485:replace_alu$1517
+  creating $alu cell for $flatten\CPU.$add$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:243$82: $auto$alumacc.cc:485:replace_alu$1520
+  creating $alu cell for $flatten\CPU.$sub$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:184$56: $auto$alumacc.cc:485:replace_alu$1523
+  creating $alu cell for $flatten\mapped_spi_flash.$add$femtoRV/OpenLane/src/MappedSPIFlash.v:55$185: $auto$alumacc.cc:485:replace_alu$1526
+  creating $alu cell for $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:116$195: $auto$alumacc.cc:485:replace_alu$1529
+  creating $alu cell for $flatten\mapped_spi_flash.$sub$femtoRV/OpenLane/src/MappedSPIFlash.v:131$197: $auto$alumacc.cc:485:replace_alu$1532
+  creating $alu cell for $flatten\mapped_spi_ram.$add$femtoRV/OpenLane/src/MappedSPIRAM.v:57$201: $auto$alumacc.cc:485:replace_alu$1535
+  creating $alu cell for $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:125$211: $auto$alumacc.cc:485:replace_alu$1538
+  creating $alu cell for $flatten\mapped_spi_ram.$sub$femtoRV/OpenLane/src/MappedSPIRAM.v:138$213: $auto$alumacc.cc:485:replace_alu$1541
+  creating $alu cell for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:139$312: $auto$alumacc.cc:485:replace_alu$1544
+  creating $alu cell for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:142$315: $auto$alumacc.cc:485:replace_alu$1547
+  creating $alu cell for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:90$304: $auto$alumacc.cc:485:replace_alu$1550
+  creating $alu cell for $flatten\per_uart.\uart0.$add$femtoRV/OpenLane/src/uart.v:93$306: $auto$alumacc.cc:485:replace_alu$1553
+  created 20 $alu and 0 $macc cells.
+
+8.14. Executing SHARE pass (SAT-based resource sharing).
+
+8.15. Executing OPT pass (performing simple optimizations).
+
+8.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+8.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$1343: { $auto$rtlil.cc:2496:ReduceAnd$1499 $auto$rtlil.cc:2493:Not$1497 $auto$fsm_map.cc:74:implement_pattern_cache$1091 }
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$1272: { $auto$rtlil.cc:2493:Not$1488 $auto$rtlil.cc:2496:ReduceAnd$1490 $auto$fsm_map.cc:74:implement_pattern_cache$1091 }
+  Optimizing cells in module \femto.
+Performed a total of 2 changes.
+
+8.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+8.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+8.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.15.16. Finished OPT passes. (There is nothing left to do.)
+
+8.16. Executing MEMORY pass.
+
+8.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 1 transformations.
+
+8.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing femto.CPU.registerFile write port 0.
+  Analyzing femto.CPU.registerFile write port 1.
+
+8.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\CPU.registerFile'[0] in module `\femto': merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: don't care on collision.
+Checking read port `\CPU.registerFile'[1] in module `\femto': merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: don't care on collision.
+
+8.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 2 unused cells and 66 unused wires.
+<suppressed ~3 debug messages>
+
+8.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory femto.CPU.registerFile by address:
+Consolidating write ports of memory femto.CPU.registerFile by address:
+
+8.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.18. Executing OPT pass (performing simple optimizations).
+
+8.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~132 debug messages>
+
+8.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 3 unused cells and 58 unused wires.
+<suppressed ~5 debug messages>
+
+8.18.5. Finished fast OPT passes.
+
+8.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \CPU.registerFile in module \femto:
+  created 32 $dff cells and 0 static cells of width 32.
+Extracted data FF from read port 0 of femto.CPU.registerFile: $\CPU.registerFile$rdreg[0]
+Extracted data FF from read port 1 of femto.CPU.registerFile: $\CPU.registerFile$rdreg[1]
+  read interface: 2 $dff and 62 $mux cells.
+  write interface: 64 write mux blocks.
+
+8.20. Executing OPT pass (performing simple optimizations).
+
+8.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~95 debug messages>
+
+8.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+8.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+    Consolidated identical input bits for $mux cell $flatten\CPU.$procmux$862:
+      Old ports: A={ 8'00000000 \CPU.loadstore_addr }, B={ 8'00000000 $auto$wreduce.cc:461:run$1464 [23:0] }, Y={ \mem_address [31:16] \CPU.mem_addr [15:0] }
+      New ports: A=\CPU.loadstore_addr, B=$auto$wreduce.cc:461:run$1464 [23:0], Y={ \mem_address [23:16] \CPU.mem_addr [15:0] }
+      New connections: \mem_address [31:24] = 8'00000000
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75:
+      Old ports: A={ \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [5] \CPU.instr [28:23] \CPU.instr [9:6] 1'0 }, B={ \CPU.instr [21:10] 12'000000000000 }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75_Y
+      New ports: A={ \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [5] \CPU.instr [28:23] \CPU.instr [9:6] }, B={ \CPU.instr [21:10] 11'00000000000 }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75_Y [23:1]
+      New connections: $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:272$100:
+      Old ports: A=4'0000, B={ \CPU.mstatus 3'000 }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:272$100_Y [3:0]
+      New ports: A=1'0, B=\CPU.mstatus, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:272$100_Y [3]
+      New connections: $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:272$100_Y [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:275$107:
+      Old ports: A=0, B={ \CPU.mcause 31'0000000000000000000000000000000 }, Y={ $auto$opt_expr.cc:205:group_cell_inputs$1648 $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:275$107_Y [23:0] }
+      New ports: A=1'0, B=\CPU.mcause, Y=$auto$opt_expr.cc:205:group_cell_inputs$1648 [7]
+      New connections: { $auto$opt_expr.cc:205:group_cell_inputs$1648 [6:0] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:275$107_Y [23:0] } = 31'0000000000000000000000000000000
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:296$124:
+      Old ports: A=0, B={ \CPU.instr [29:10] 12'000000000000 }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:296$124_Y
+      New ports: A=20'00000000000000000000, B=\CPU.instr [29:10], Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:296$124_Y [31:12]
+      New connections: $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:296$124_Y [11:0] = 12'000000000000
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:353$150:
+      Old ports: A=4'0100, B=4'1000, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:353$150_Y
+      New ports: A=2'01, B=2'10, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:353$150_Y [3:2]
+      New connections: $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:353$150_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153:
+      Old ports: A=4'0011, B=4'1100, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y
+      New ports: A=2'01, B=2'10, Y={ $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [2] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [0] }
+      New connections: { $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [3] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [1] } = { $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [2] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [0] }
+    Consolidated identical input bits for $mux cell $flatten\mapped_spi_ram.$procmux$583:
+      Old ports: A=6'000000, B=6'100000, Y=$flatten\mapped_spi_ram.$procmux$583_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\mapped_spi_ram.$procmux$583_Y [5]
+      New connections: $flatten\mapped_spi_ram.$procmux$583_Y [4:0] = 5'00000
+    Consolidated identical input bits for $mux cell $flatten\mapped_spi_ram.$procmux$602:
+      Old ports: A={ 8'00000010 \mem_address [17:16] \CPU.mem_addr [15:2] \CPU.rs2 [7:0] }, B={ 8'00000011 \mem_address [17:16] \CPU.mem_addr [15:2] 8'00000000 }, Y=$flatten\mapped_spi_ram.$procmux$602_Y
+      New ports: A={ 1'0 \CPU.rs2 [7:0] }, B=9'100000000, Y={ $flatten\mapped_spi_ram.$procmux$602_Y [24] $flatten\mapped_spi_ram.$procmux$602_Y [7:0] }
+      New connections: { $flatten\mapped_spi_ram.$procmux$602_Y [31:25] $flatten\mapped_spi_ram.$procmux$602_Y [23:8] } = { 7'0000001 \mem_address [17:16] \CPU.mem_addr [15:2] }
+    Consolidated identical input bits for $mux cell $flatten\mapped_spi_ram.$procmux$620:
+      Old ports: A=6'100000, B=6'011000, Y=$flatten\mapped_spi_ram.$procmux$620_Y
+      New ports: A=2'10, B=2'01, Y={ $flatten\mapped_spi_ram.$procmux$620_Y [5] $flatten\mapped_spi_ram.$procmux$620_Y [3] }
+      New connections: { $flatten\mapped_spi_ram.$procmux$620_Y [4] $flatten\mapped_spi_ram.$procmux$620_Y [2:0] } = { $flatten\mapped_spi_ram.$procmux$620_Y [3] 3'000 }
+    Consolidated identical input bits for $mux cell $flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:31$285:
+      Old ports: A=2'00, B=2'10, Y=$flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:31$285_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:31$285_Y [1]
+      New connections: $flatten\per_uart.$ternary$femtoRV/OpenLane/src/perip_uart.v:31$285_Y [0] = 1'0
+    Consolidated identical input bits for $pmux cell $procmux$545:
+      Old ports: A=7'0000001, B=14'01000001000000, Y=\cs
+      New ports: A=3'001, B=6'010100, Y={ \cs [6:5] \cs [0] }
+      New connections: \cs [4:1] = 4'0000
+  Optimizing cells in module \femto.
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$76:
+      Old ports: A=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75_Y, B={ \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [17:10] \CPU.instr [18] \CPU.instr [28:19] 1'0 }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$76_Y
+      New ports: A=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:217$75_Y [23:1], B={ \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [29] \CPU.instr [17:10] \CPU.instr [18] \CPU.instr [28:19] }, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$76_Y [23:1]
+      New connections: $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:216$76_Y [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154:
+      Old ports: A=4'1111, B=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y, Y=$flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y
+      New ports: A=2'11, B={ $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [2] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:357$153_Y [0] }, Y={ $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [2] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [0] }
+      New connections: { $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [3] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [1] } = { $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [2] $flatten\CPU.$ternary$femtoRV/OpenLane/src/femtorv32_quark_un_irq.v:356$154_Y [0] }
+  Optimizing cells in module \femto.
+Performed a total of 14 changes.
+
+8.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.20.6. Executing OPT_SHARE pass.
+
+8.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 5 unused cells and 188 unused wires.
+<suppressed ~6 debug messages>
+
+8.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~21 debug messages>
+
+8.20.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~91 debug messages>
+
+8.20.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.20.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.20.14. Executing OPT_SHARE pass.
+
+8.20.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\CPU.registerFile[9]$1667 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[9]).
+Adding EN signal on $memory\CPU.registerFile[8]$1665 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[8]).
+Adding EN signal on $memory\CPU.registerFile[7]$1663 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[7]).
+Adding EN signal on $memory\CPU.registerFile[6]$1661 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[6]).
+Adding EN signal on $memory\CPU.registerFile[5]$1659 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[5]).
+Adding EN signal on $memory\CPU.registerFile[4]$1657 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[4]).
+Adding EN signal on $memory\CPU.registerFile[3]$1655 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[3]).
+Adding EN signal on $memory\CPU.registerFile[31]$1711 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[31]).
+Adding EN signal on $memory\CPU.registerFile[30]$1709 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[30]).
+Adding EN signal on $memory\CPU.registerFile[2]$1653 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[2]).
+Adding EN signal on $memory\CPU.registerFile[29]$1707 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[29]).
+Adding EN signal on $memory\CPU.registerFile[28]$1705 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[28]).
+Adding EN signal on $memory\CPU.registerFile[27]$1703 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[27]).
+Adding EN signal on $memory\CPU.registerFile[26]$1701 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[26]).
+Adding EN signal on $memory\CPU.registerFile[25]$1699 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[25]).
+Adding EN signal on $memory\CPU.registerFile[24]$1697 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[24]).
+Adding EN signal on $memory\CPU.registerFile[23]$1695 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[23]).
+Adding EN signal on $memory\CPU.registerFile[22]$1693 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[22]).
+Adding EN signal on $memory\CPU.registerFile[21]$1691 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[21]).
+Adding EN signal on $memory\CPU.registerFile[20]$1689 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[20]).
+Adding EN signal on $memory\CPU.registerFile[1]$1651 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[1]).
+Adding EN signal on $memory\CPU.registerFile[19]$1687 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[19]).
+Adding EN signal on $memory\CPU.registerFile[18]$1685 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[18]).
+Adding EN signal on $memory\CPU.registerFile[17]$1683 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[17]).
+Adding EN signal on $memory\CPU.registerFile[16]$1681 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[16]).
+Adding EN signal on $memory\CPU.registerFile[15]$1679 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[15]).
+Adding EN signal on $memory\CPU.registerFile[14]$1677 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[14]).
+Adding EN signal on $memory\CPU.registerFile[13]$1675 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[13]).
+Adding EN signal on $memory\CPU.registerFile[12]$1673 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[12]).
+Adding EN signal on $memory\CPU.registerFile[11]$1671 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[11]).
+Adding EN signal on $memory\CPU.registerFile[10]$1669 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[10]).
+Adding SRST signal on $memory\CPU.registerFile[0]$1649 ($dff) from module femto (D = \CPU.writeBackData, Q = \CPU.registerFile[0], rval = 0).
+
+8.20.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 32 unused cells and 39 unused wires.
+<suppressed ~33 debug messages>
+
+8.20.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.20.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.20.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \femto..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+8.20.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \femto.
+Performed a total of 0 changes.
+
+8.20.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+Removed a total of 0 cells.
+
+8.20.22. Executing OPT_SHARE pass.
+
+8.20.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.20.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+
+8.20.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+
+8.20.26. Finished OPT passes. (There is nothing left to do.)
+
+8.21. Executing TECHMAP pass (map to technology primitives).
+
+8.21.1. Executing Verilog-2005 frontend: /nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.21.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$5fa769bd6f6ca230a24c9bbc0e120f15bcfea838\_90_pmux for cells of type $pmux.
+Using template $paramod$54d740639e1393b22262823179ff783ea9f17a35\_90_pmux for cells of type $pmux.
+Using template $paramod$32e7c4d6f92ff4337599ece53082d2e88a82a9f2\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$9970e6a829a899c1fae39c88305c3c80d98a6bfd\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$cc80a4e89b0341cb117f5d28b0e7244620640141\_90_alu for cells of type $alu.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$080e6a70eb8bfa1ccf22d9718e795074645029a4\_90_alu for cells of type $alu.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using template $paramod$constmap:1b6115d36d46c0296d0024e3e3623593810ba834$paramod$3b3a66a7766bf28794ddcd35314b025da1fe57c8\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_90_alu for cells of type $alu.
+Using template $paramod$ed0bb9616228df1e6c226f91f8133e751815f1b1\_90_pmux for cells of type $pmux.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$789c344356a154d2afc7b832b41d1067dbc946ba\_90_alu for cells of type $alu.
+Using template $paramod$521ce43182eecb9f60c72393a788160d2c356bf5\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3831 debug messages>
+
+8.22. Executing OPT pass (performing simple optimizations).
+
+8.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module femto.
+<suppressed ~1963 debug messages>
+
+8.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\femto'.
+<suppressed ~759 debug messages>
+Removed a total of 253 cells.
+
+8.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \femto..
+Removed 268 unused cells and 1575 unused wires.
+<suppressed ~276 debug messages>
+
+8.22.5. Finished fast OPT passes.
+
+8.23. Executing HIERARCHY pass (managing design hierarchy).
+
+8.23.1. Analyzing design hierarchy..
+Top module:  \femto
+
+8.23.2. Analyzing design hierarchy..
+Top module:  \femto
+Removed 0 unused modules.
+
+8.24. Printing statistics.
+
+=== femto ===
+
+   Number of wires:               1419
+   Number of wire bits:           8661
+   Number of public wires:         206
+   Number of public wire bits:    2749
+   Number of ports:                 13
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7327
+     $_AND_                        936
+     $_DFFE_NP_                     24
+     $_DFFE_PP_                   1013
+     $_DFF_N_                        8
+     $_DFF_P_                        6
+     $_MUX_                       3234
+     $_NOT_                        237
+     $_OR_                         994
+     $_SDFFE_NN0P_                 133
+     $_SDFFE_NN1P_                   2
+     $_SDFFE_PN0N_                   1
+     $_SDFFE_PN0P_                 227
+     $_SDFFE_PN1P_                   2
+     $_SDFF_NN0_                     1
+     $_SDFF_NP0_                    12
+     $_SDFF_PN0_                   113
+     $_SDFF_PN1_                     1
+     $_SDFF_PP0_                    13
+     $_SDFF_PP1_                     2
+     $_XOR_                        363
+     $scopeinfo                      5
+
+8.25. Executing CHECK pass (checking for obvious problems).
+Checking module femto...
+Found and reported 0 problems.
+
+9. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+9.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\femto':
+  mapped 1558 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Extracting gate netlist of module `\femto' to `<abc-temp-dir>/input.blif'..
+Extracted 7853 gates and 9416 wires to a netlist network with 1561 inputs and 1736 outputs.
+
+10.1.1. Executing ABC.
+Running ABC command: "/nix/store/6l3aj1gi4lja8z5s4lan2k2cfz9mqkrz-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.08 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.14 sec
+ABC: Memory =   19.85 MB. Time =     0.14 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o221a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       52
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:      177
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:       55
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       53
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:      313
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       55
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:       62
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:       55
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       54
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:      126
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:      127
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:      110
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:     1463
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      985
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:     1224
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:     1335
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       60
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       82
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:      132
+ABC RESULTS:          _const0_ cells:       40
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:      251
+ABC RESULTS:        internal signals:     6119
+ABC RESULTS:           input signals:     1561
+ABC RESULTS:          output signals:     1736
+Removing temp directory.
+Removed 0 unused cells and 4954 unused wires.
+
+11. Printing statistics.
+
+=== femto ===
+
+   Number of wires:               7350
+   Number of wire bits:           9534
+   Number of public wires:         155
+   Number of public wire bits:    2339
+   Number of ports:                 13
+   Number of port bits:             13
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8758
+     $scopeinfo                      5
+     sky130_fd_sc_hd__a2111oi_0     15
+     sky130_fd_sc_hd__a211o_1        1
+     sky130_fd_sc_hd__a211oi_1      16
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21boi_0       5
+     sky130_fd_sc_hd__a21o_1        27
+     sky130_fd_sc_hd__a21oi_1      985
+     sky130_fd_sc_hd__a221o_1        3
+     sky130_fd_sc_hd__a221oi_1     177
+     sky130_fd_sc_hd__a222oi_1      52
+     sky130_fd_sc_hd__a22o_1        32
+     sky130_fd_sc_hd__a22oi_1      126
+     sky130_fd_sc_hd__a2bb2oi_1      3
+     sky130_fd_sc_hd__a311o_1        2
+     sky130_fd_sc_hd__a311oi_1       7
+     sky130_fd_sc_hd__a31o_1         4
+     sky130_fd_sc_hd__a31oi_1       82
+     sky130_fd_sc_hd__a41oi_1        1
+     sky130_fd_sc_hd__and2_0        44
+     sky130_fd_sc_hd__and3_1        32
+     sky130_fd_sc_hd__and3b_1        2
+     sky130_fd_sc_hd__and4_1         8
+     sky130_fd_sc_hd__buf_1          1
+     sky130_fd_sc_hd__clkinv_1     251
+     sky130_fd_sc_hd__dfxtp_1     1558
+     sky130_fd_sc_hd__lpflow_inputiso1p_1     27
+     sky130_fd_sc_hd__lpflow_isobufsrc_1     62
+     sky130_fd_sc_hd__maj3_1        15
+     sky130_fd_sc_hd__mux2_1        10
+     sky130_fd_sc_hd__mux2i_1       55
+     sky130_fd_sc_hd__mux4_2       313
+     sky130_fd_sc_hd__nand2_1     1224
+     sky130_fd_sc_hd__nand2b_1      60
+     sky130_fd_sc_hd__nand3_1       54
+     sky130_fd_sc_hd__nand3b_1      14
+     sky130_fd_sc_hd__nand4_1       14
+     sky130_fd_sc_hd__nor2_1      1335
+     sky130_fd_sc_hd__nor2b_1       14
+     sky130_fd_sc_hd__nor3_1       110
+     sky130_fd_sc_hd__nor3b_1        7
+     sky130_fd_sc_hd__nor4_1        20
+     sky130_fd_sc_hd__nor4b_1        5
+     sky130_fd_sc_hd__nor4bb_1       2
+     sky130_fd_sc_hd__o2111ai_1      8
+     sky130_fd_sc_hd__o211a_1       13
+     sky130_fd_sc_hd__o211ai_1      53
+     sky130_fd_sc_hd__o21a_1        12
+     sky130_fd_sc_hd__o21ai_0     1463
+     sky130_fd_sc_hd__o21ba_1        1
+     sky130_fd_sc_hd__o21bai_1       3
+     sky130_fd_sc_hd__o221a_1        1
+     sky130_fd_sc_hd__o221ai_1      55
+     sky130_fd_sc_hd__o22ai_1      132
+     sky130_fd_sc_hd__o311a_1        1
+     sky130_fd_sc_hd__o311ai_0       9
+     sky130_fd_sc_hd__o31a_1         3
+     sky130_fd_sc_hd__o31ai_1        7
+     sky130_fd_sc_hd__o32a_1         1
+     sky130_fd_sc_hd__o32ai_1        1
+     sky130_fd_sc_hd__o41ai_1        1
+     sky130_fd_sc_hd__or3_1         17
+     sky130_fd_sc_hd__or4_1         11
+     sky130_fd_sc_hd__or4b_1         3
+     sky130_fd_sc_hd__xnor2_1      127
+     sky130_fd_sc_hd__xor2_1        55
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\femto': 73242.745600
+     of which used for sequential elements: 31189.913600 (42.58%)
+
+12. Executing Verilog backend.
+Dumping module `\femto'.
+
+Warnings: 27 unique messages, 235 total
+End of script. Logfile hash: b49f31af58, CPU: user 2.31s system 0.07s, MEM: 84.55 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Time spent: 54% 1x abc (2 sec), 7% 28x opt_clean (0 sec), ...

@@ -1,0 +1,16 @@
+read_verilog femtoRV/OpenLane/src/femtorv32_quark_un_irq.v
+read_verilog femtoRV/OpenLane/src/MappedSPIFlash.v
+read_verilog femtoRV/OpenLane/src/MappedSPIRAM.v
+read_verilog femtoRV/OpenLane/src/perip_uart.v
+read_verilog femtoRV/OpenLane/src/uart.v
+read_verilog femtoRV/OpenLane/src/femto.v
+
+hierarchy -check -top femto
+synth -top femto -flatten -noabc
+
+dfflibmap -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+clean
+stat -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex -nodec build/post_sintesis/femto_sky130.v
