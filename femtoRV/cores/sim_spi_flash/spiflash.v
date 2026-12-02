@@ -84,7 +84,7 @@ module spiflash (
 	reg io3_dout = 0;
 
 	//assign #1 io0 = io0_oe ? io0_dout : 1'bz;
-	assign #1 io1 = io1_oe ? io1_dout : 1'bz;
+	assign #1 io1 = (!csb && io1_oe) ? io1_dout : 1'bz;
 	assign #1 io2 = io2_oe ? io2_dout : 1'bz;
 	assign #1 io3 = io3_oe ? io3_dout : 1'bz;
 
@@ -368,7 +368,7 @@ module spiflash (
 		end
 	end
 
-	always @(negedge clk) begin
+	always @(posedge clk) begin
 		if (!csb) begin
 			if (dummycount > 0) begin
 				dummycount = dummycount - 1;

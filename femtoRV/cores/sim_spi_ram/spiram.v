@@ -1,100 +1,98 @@
 `timescale 1ns / 1ps
 
-module spiram(
-    input wire CS,       // Chip Select (activo en bajo)
-    input wire SCK,      // SPI Clock
-    input wire SI,       // Serial Input (MOSI)
-    output wire SO       // Serial Output (MISO)
+// Behavioral model of an external SPI RAM (not synthesizable SoC RTL).
+// SPI mode 0: sample SI on rising SCK, prepare SO on falling SCK.
+// Commands: 03 read, 02 write; 24-bit byte address, sequential byte access.
+// Default capacity matches the 64 KiB RAM region in the refactored femto.
+module spiram #(
+    parameter integer MEM_BYTES = 65536
+)(
+    input  wire CS,
+    input  wire SCK,
+    input  wire SI,
+    output wire SO
 );
+    localparam [2:0] CMD   = 3'd0,
+                     ADDR2 = 3'd1,
+                     ADDR1 = 3'd2,
+                     ADDR0 = 3'd3,
+                     READ  = 3'd4,
+                     WRITE = 3'd5,
+                     IGNORE = 3'd6;
 
-    // Memoria RAM interna de 32 KB
-    reg [7:0] mem [0:32767];
+    reg [7:0] mem [0:MEM_BYTES-1];
+    reg [2:0] state = CMD;
+    reg [2:0] bit_cnt = 3'd0;
+    reg [7:0] shift_reg = 8'd0;
+    reg [7:0] cmd = 8'd0;
+    reg [23:0] addr = 24'd0;
+    reg so_reg = 1'b0;
+    wire [7:0] rx_byte = {shift_reg[6:0], SI};
+    wire [7:0] read_byte = (addr < MEM_BYTES) ? mem[addr] : 8'hxx;
     integer i;
     initial begin
-        for (i = 0; i < 32768; i = i + 1)
+        for (i = 0; i < MEM_BYTES; i = i + 1)
             mem[i] = 8'd0;
     end
 
-    // Estados del SPI
-    localparam IDLE  = 3'd0;
-    localparam CMD   = 3'd1;
-    localparam ADDR1 = 3'd2;
-    localparam ADDR2 = 3'd3;
-    localparam READ  = 3'd4;
-    localparam WRITE = 3'd5;
+    // No bus contention: drive MISO only during a selected read.
+    assign SO = (!CS && state == READ) ? so_reg : 1'bz;
 
-    reg [2:0] state = IDLE;
-    reg [7:0] shift_reg = 8'd0;
-    reg [2:0] bit_cnt = 3'd0;
-    reg [7:0] cmd = 8'd0;
-    reg [14:0] addr = 15'd0;
-    reg [7:0] data_out = 8'd0;
-    reg so_reg = 1'b1;
-
-    assign SO = (!CS) ? so_reg : 1'b1;
-
+    // Receive command, address, and write bytes; advance read byte pointer.
+    // CS rising terminates the transaction without erasing memory.
     always @(posedge SCK or posedge CS) begin
         if (CS) begin
-            state <= IDLE;
-            bit_cnt <= 3'd0;
+            state     <= CMD;
+            bit_cnt   <= 3'd0;
             shift_reg <= 8'd0;
-            cmd <= 8'd0;
-            addr <= 15'd0;
-            data_out <= 8'd0;
-            so_reg <= 1'b1;
+            cmd       <= 8'd0;
+            addr      <= 24'd0;
         end else begin
-            shift_reg <= {shift_reg[6:0], SI};
-            bit_cnt <= bit_cnt + 3'd1;
+            shift_reg <= rx_byte;
+            bit_cnt   <= bit_cnt + 3'd1;
             if (bit_cnt == 3'd7) begin
+                bit_cnt <= 3'd0;
                 case (state)
-                    IDLE: begin
-                        cmd <= {shift_reg[6:0], SI};
-                        if ({shift_reg[6:0], SI} == 8'h03) // READ
-                            state <= ADDR1;
-                        else if ({shift_reg[6:0], SI} == 8'h02) // WRITE
-                            state <= ADDR1;
-                        else
-                            state <= IDLE;
-                    end
-                    ADDR1: begin
-                        addr[14:8] <= {shift_reg[6:0], SI};
-                        state <= ADDR2;
+                    CMD: begin
+                        cmd <= rx_byte;
+                        state <= ((rx_byte == 8'h03) || (rx_byte == 8'h02))
+                                 ? ADDR2 : IGNORE;
                     end
                     ADDR2: begin
-                        addr[7:0] <= {shift_reg[6:0], SI};
-                        if (cmd == 8'h03)
-                            state <= READ;
-                        else if (cmd == 8'h02)
-                            state <= WRITE;
-                        else
-                            state <= IDLE;
+                        addr[23:16] <= rx_byte;
+                        state <= ADDR1;
+                    end
+                    ADDR1: begin
+                        addr[15:8] <= rx_byte;
+                        state <= ADDR0;
+                    end
+                    ADDR0: begin
+                        addr[7:0] <= rx_byte;
+                        state <= (cmd == 8'h03) ? READ : WRITE;
+                    end
+                    READ: begin
+                        addr <= addr + 24'd1;
                     end
                     WRITE: begin
-                        mem[addr] <= {shift_reg[6:0], SI};
-                        addr <= addr + 15'd1;
+                        if (addr < MEM_BYTES)
+                            mem[addr] <= rx_byte;
+                        addr <= addr + 24'd1;
                     end
-                    default: state <= IDLE;
+                    default: state <= IGNORE;
                 endcase
-                bit_cnt <= 3'd0;
             end
         end
     end
 
-    // Salida en flanco de bajada de SCK
-    always @(negedge SCK) begin
-        if (!CS) begin
-            if (state == READ) begin
-                if (bit_cnt == 3'd0)
-                    data_out <= mem[addr];
-                so_reg <= data_out[7 - bit_cnt];
-                if (bit_cnt == 3'd7)
-                    addr <= addr + 15'd1;
-            end else begin
-                so_reg <= 1'b0;
-            end
-        end else begin
-            so_reg <= 1'b1;
-        end
+    // The first data bit is prepared on the falling edge immediately
+    // after the last address bit. Subsequent bytes use the updated addr.
+    // so_reg has exactly one procedural driver.
+    always @(negedge SCK or posedge CS) begin
+        if (CS)
+            so_reg <= 1'b0;
+        else if (state == READ)
+            so_reg <= read_byte[3'd7 - bit_cnt];
+        else
+            so_reg <= 1'b0;
     end
-
 endmodule

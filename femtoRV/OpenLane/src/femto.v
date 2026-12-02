@@ -1,3 +1,4 @@
+/* verilator lint_off SYNCASYNCNET */
 module tt_um_femto(
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
@@ -11,117 +12,160 @@ module tt_um_femto(
 
   // Register the reset on the negative edge of clock for safety.
   // This also allows the option of async reset in the design, which might be preferable in some cases
-  /* verilator lint_off SYNCASYNCNET */
-  reg rst_reg_n;
+  
+  reg resetn;
   /* verilator lint_on SYNCASYNCNET */
-  always @(negedge clk) rst_reg_n <= rst_n;
+  always @(negedge clk) begin
+      resetn <= rst_n;
+   end
+  /* verilator lint_off UNDRIVEN */
+	
+	femto femto0(
+      .clk          (clk),
+      .resetn       (resetn),
 
+      // Shared SPI bus
+      .spi_mosi     (uo_out[0]),
+      .spi_miso     (ui_in[0]),
+      .spi_clk      (uo_out[5]),
 
+      // Chip Select
+      .spi_cs_n     (uo_out[2]),
+      .spi_cs_n_ram (uo_out[3]),
+
+      // UART and LED
+      .LEDS         (uo_out[6]),
+      .TXD          (uo_out[7]),
+      .RXD          (ui_in[2])
+    );
+	
+   // Unused outputs
+    assign uo_out[1] = 1'b0;
+    assign uo_out[4] = 1'b0;
+
+    // Unused bidirectional pins
+    assign uio_out = 8'b0;
+    assign uio_oe  = 8'b0;
+
+    wire unused_inputs = &{
+        1'b0, ena, uio_in, ui_in[7:3], ui_in[1]
+    };	
+/* verilator lint_on UNDRIVEN */
 endmodule
 
-module femto (
-   input 	     clk,    // system clock 
-   input 	     resetn, // reset button
+module femto #(
+    parameter integer CLK_FREQ = 27000000,
+    parameter integer UART_BAUD = 115200,
+    parameter integer FLASH_HALF_PERIOD = 1,
+    parameter integer RAM_HALF_PERIOD = 5,
+    parameter RAM_LITTLE_ENDIAN = 1'b0
+)(
+    input wire clk,
+    input wire resetn,
 
-   output        spi_mosi,
-   input         spi_miso,
-   output        spi_cs_n,
-   output        spi_clk,
+    // Shared SPI bus
+    output wire spi_mosi,
+    input  wire spi_miso,
+    output wire spi_clk,
 
-   output      spi_clk_ram,      // SPI RAM Clock
-   output      spi_cs_n_ram,     // SPI RAM Chip Select, Active Low
-   input       spi_miso_ram,     // SPI RAM Master In Slave Out
-   output      spi_mosi_ram,     // SPI RAM Master Out Slave In
+    // Chip Select
+    output wire spi_cs_n,
+    output wire spi_cs_n_ram,
 
-   output        wire LEDS,   // system LEDs
-   input 	     RXD,    // UART receive
-   output 	     TXD     // UART transmit
+    // UART
+    output wire LEDS,
+    input  wire RXD,
+    output wire TXD
 );
-   wire [31:0] mem_address;
-   reg  [31:0] mem_rdata;
-   wire mem_rstrb;
-   wire [31:0] mem_wdata;
-   wire [3:0]  mem_wmask;
 
-   wire mapped_spi_flash_rbusy;
+// ======================================================
+// CPU Memory Bus
+// ======================================================
+
+wire [31:0] mem_address;
+wire [31:0] mem_rdata;
+wire [31:0] mem_wdata;
+wire [3:0]  mem_wmask;
+wire        mem_rstrb;
+
+wire wr = |mem_wmask;
+wire rd = mem_rstrb;
+
+// ======================================================
+// Address Decoder
+// ======================================================
+
+wire cs_flash;
+wire cs_ram;
+wire cs_uart;
+
+localparam [15:0] FLASH_REGION = 16'h0000;
+localparam [15:0] RAM_REGION   = 16'h0001;
+localparam [15:0] UART_REGION  = 16'h0040;
+
+assign cs_flash = (mem_address[31:16] == FLASH_REGION);
+assign cs_ram   = (mem_address[31:16] == RAM_REGION);
+assign cs_uart  = (mem_address[31:16] == UART_REGION);
+
+// ======================================================
+// Peripheral Signals
+// ======================================================
+
+wire [31:0] spi_rdata;
+wire [31:0] uart_dout;
+
+wire spi_rbusy;
+wire spi_wbusy;
+
+// ======================================================
+// CPU Instance
+// ======================================================
+   
 
    FemtoRV32 CPU(
       .clk(clk),
-      .reset(resetn),		 
+      .reset(resetn),
       .mem_addr(mem_address),
       .mem_rdata(mem_rdata),
       .mem_rstrb(mem_rstrb),
       .mem_wdata(mem_wdata),
       .mem_wmask(mem_wmask),
-      .mem_rbusy(mapped_spi_flash_rbusy | spi_ram_rbusy),
-      .mem_wbusy(spi_ram_wbusy)
-   );
-   wire [31:0] RAM_rdata;
-   wire  wr = |mem_wmask;
-   wire  rd = mem_rstrb; 
+      .mem_rbusy(spi_rbusy),
+      .mem_wbusy(spi_wbusy)
+   ); 
 
-/*
-   bram RAM(
+   // ======================================================
+// Unified SPI controller: FLASH + RAM
+// ======================================================
+
+MappedSPI #(
+    .FLASH_HALF_PERIOD(1),
+    .RAM_HALF_PERIOD(5),
+    .RAM_LITTLE_ENDIAN(0)
+   ) mapped_spi (
       .clk(clk),
-      .mem_addr(mem_address[6:2]),
-      .mem_rdata(dpram_dout),
-      .cs(cs[6]),
+      .reset(resetn),
+
+      // Memory selection
+      .chip_select_flash(cs_flash),
+      .chip_select_ram(cs_ram),
+
+      // CPU memory interface
       .rd(rd),
       .wr(wr),
-      .mem_wdata(mem_wdata)
-      //.mem_wmask( { 4{ cs[6] } } & mem_wmask )
-   );
-
-*/
-
-
-   wire spi_ram_rbusy;
-   wire spi_ram_wbusy;
-   MappedSPIRAM mapped_spi_ram(
-      .clk(clk),
-      .reset(resetn),
-      .word_address(mem_address[21:2]),
+      .mem_addr(mem_address[23:0]),
       .wdata(mem_wdata),
-      .rd(cs[6] & rd),
-      .wr(cs[6] & wr),
-      .rbusy(spi_ram_rbusy),
-      .wbusy(spi_ram_wbusy),
-      .CLK(spi_clk_ram),
-      .CS_N(spi_cs_n_ram),
-      .MISO(spi_miso_ram),
-      .MOSI(spi_mosi_ram),
-      .rdata(dpram_dout)
-   );
-//   wire [31:0] spi_ram_dout;
+      .rdata(spi_rdata),
+      .rbusy(spi_rbusy),
+      .wbusy(spi_wbusy),
 
-
-
-   //wire [31:0] mapped_spi_flash_rdata;
-
-   
-   MappedSPIFlash mapped_spi_flash(
-      .clk(clk),
-      .reset(resetn),
-      .rstrb(cs[0] & rd),
-      .word_address(mem_address[21:2]),
-      .rdata(RAM_rdata),
-      .rbusy(mapped_spi_flash_rbusy),
+      // SPI interface
       .CLK(spi_clk),
-      .CS_N(spi_cs_n),
-      .MISO(spi_miso),
-      .MOSI(spi_mosi)
-      
+      .CS_N_FLASH(spi_cs_n),
+      .CS_N_RAM(spi_cs_n_ram),
+      .MOSI(spi_mosi),
+      .MISO(spi_miso)
    );
-
-
-
-
-   wire [31:0] uart_dout;
-//   wire [31:0] gpio_dout;
-//   wire [31:0] mult_dout;
-//   wire [31:0] div_dout;
-//   wire [31:0] bin2bcd_dout;
-   wire [31:0] dpram_dout;
 
 
   peripheral_uart #(
@@ -131,7 +175,7 @@ module femto (
      .clk(clk), 
      .rst(!resetn), 
      .d_in(mem_wdata[7:0]), 
-     .cs(cs[5]), 
+     .cs(cs_uart), 
      .addr(mem_address[4:0]), 
      .wr(wr), 
      .d_out(uart_dout), 
@@ -140,73 +184,22 @@ module femto (
      .ledout(LEDS)
    ); 
 
-/*
-	peripheral_mult mult1 (
-		.clk(clk), 
-		.reset(!resetn), 
-		.d_in(mem_wdata[15:0]), 
-		.cs(cs[3]), 
-		.addr(mem_address[4:0]), 
-		.rd(rd), 
-		.wr(wr), 
-		.d_out(mult_dout) 
-	);
 
+// ======================================================
+// Read Data Multiplexer
+// ======================================================
 
-   peripheral_dpram dpram_p0( 
-      .clk(clk),
-      .reset(!resetn),
-      .d_in(mem_wdata[15:0]),
-      .cs(cs[6]),
-      .addr(mem_address[15:0]),
-      .rd(rd),
-      .wr(wr),
-      .d_out(dpram_dout)
-  );
-*/
-
-  // ============== Chip_Select (Addres decoder) ======================== 
-  // se hace con los 8 bits mas significativos de mem_addr
-  // Se asigna el rango de la memoria de programa 0x00000000 - 0x003FFFFF
-  // ====================================================================
-  reg [6:0]cs;  // CHIP-SELECT
-  always @*
-  begin
-      case (mem_address[31:16])	// direcciones - chip_select
-        16'h0000: cs= 7'b0000001; 	//RAM
-        16'h0040: cs= 7'b0100000; 	//uart
-//        16'h0041: cs= 7'b0010000;	//gpio
-//        16'h0042: cs= 7'b0001000;	//mult
-//        16'h0043: cs= 7'b0000100;	//div
-//        16'h0044: cs= 7'b0000010;	//bin_to_bcd
-          16'h0001: cs= 7'b1000000;   //dpRAM
-        default: cs= 7'b0000001;
-      endcase
-  end
-  // ============== MUX ========================  // se encarga de lecturas del RV32
-  always @*
-  begin
-      case (cs)
-        7'b1000000: mem_rdata = dpram_dout;
-        7'b0100000: mem_rdata = uart_dout;
-//        7'b0010000: mem_rdata = gpio_dout;
-//        7'b0001000: mem_rdata = mult_dout;
-//        7'b0000100: mem_rdata = div_dout;
-//        7'b0000010: mem_rdata = bin2bcd_dout;
-        7'b0000001: mem_rdata = RAM_rdata;
-        default:    mem_rdata = 32'h00000000;
-      endcase
-  end
+assign mem_rdata = (cs_flash | cs_ram) ? spi_rdata :
+                    cs_uart            ? uart_dout : 32'b0;
  // ============== MUX ========================  // 
 
 `ifdef BENCH
    always @(posedge clk) begin
-      if(cs[5] & wr ) begin
+      if(cs_uart & wr) begin
 	 $write("%c", mem_wdata[7:0] );
 	 $fflush(32'h8000_0001);
       end
    end
 `endif
-
 
 endmodule

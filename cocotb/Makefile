@@ -15,11 +15,7 @@ VERILOG_SOURCES = $(abspath tb_cocotb.v) \
     $(abspath $(ROOT)/OpenLane/src/femtorv32_quark_un_irq.v) \
     $(abspath $(ROOT)/OpenLane/src/perip_uart.v) \
     $(abspath $(ROOT)/OpenLane/src/uart.v) \
-    $(abspath $(ROOT)/OpenLane/src/perip_mult.v) \
-    $(abspath $(ROOT)/OpenLane/src/mult.v) \
-    $(abspath $(ROOT)/OpenLane/src/bram.v) \
-    $(abspath $(ROOT)/OpenLane/src/MappedSPIFlash.v) \
-    $(abspath $(ROOT)/OpenLane/src/MappedSPIRAM.v) \
+    $(abspath $(ROOT)/OpenLane/src/MappedSPI.v) \
     $(abspath $(ROOT)/cores/sim_spi_flash/spiflash.v) \
     $(abspath $(ROOT)/cores/sim_spi_ram/spiram.v)
 
