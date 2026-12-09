@@ -1,0 +1,40 @@
+# RTL sources
+read_verilog femtoRV/OpenLane/src/femtorv32_quark_un_irq.v
+read_verilog femtoRV/OpenLane/src/MappedSPI.v
+read_verilog femtoRV/OpenLane/src/perip_uart.v
+read_verilog femtoRV/OpenLane/src/uart.v
+read_verilog femtoRV/OpenLane/src/perip_i2c.v
+read_verilog femtoRV/OpenLane/src/femto.v
+
+# Match the RTL cocotb testbench (25 MHz for I2C).
+# UART retains its existing hard-coded parameters in femto.v.
+chparam -set CLK_FREQ 25000000 femto
+
+# Select top module
+hierarchy -check -top femto
+
+# Keep the bus observation points used by RV32I and I2C tests.
+select -assert-count 3 femto/w:mem_address femto/w:mem_wmask femto/w:mem_wdata
+setattr -set keep 1 femto/w:mem_address femto/w:mem_wmask femto/w:mem_wdata
+
+# Logic synthesis
+synth -top femto -flatten -noabc
+
+# Structural verification
+check -assert
+
+# Verify absence of latches
+select -assert-none t:$dlatch t:$adlatch t:$dlatchsr t:$_DLATCH_*
+
+# Technology mapping
+dfflibmap -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+abc -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+clean
+
+# Final statistics
+stat -liberty /pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Generate post-synthesis netlist
+write_verilog -noattr -noexpr -nohex -nodec build/post_sintesis_completo/femto_sky130.v

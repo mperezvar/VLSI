@@ -1,0 +1,38 @@
+
+ROOT ?= ../femtoRV
+
+NETLIST ?= ../build/post_sintesis_completo/femto_sky130.v
+SKY_MODELS ?= ../tinytapeout/verilog_model
+
+SIM ?= icarus
+
+TOPLEVEL_LANG = verilog
+TOPLEVEL = tb_cocotb
+COCOTB_TEST_MODULES ?= test_uart
+
+# Netlist and SKY130 standard cells
+VERILOG_SOURCES = $(abspath tb_cocotb_post_completo.v) \
+    $(abspath $(NETLIST)) \
+    $(abspath $(SKY_MODELS)/primitives.v) \
+    $(abspath $(SKY_MODELS)/sky130_fd_sc_hd.v) \
+    $(abspath $(ROOT)/cores/sim_spi_flash/spiflash.v) \
+    $(abspath $(ROOT)/cores/sim_spi_ram/spiram.v)
+
+# Functional gate-level simulation
+COMPILE_ARGS += -DFUNCTIONAL -DUNIT_DELAY= -DSIM -DBENCH
+
+# Independent simulation directory
+SIM_BUILD = sim_build_post_completo
+COCOTB_RESULTS_FILE ?= results_post_$(COCOTB_TEST_MODULES).xml
+
+# SPI Flash firmware
+IMAGE ?= firmware_uart.hex
+VCD ?= post_$(COCOTB_TEST_MODULES).vcd
+COCOTB_PLUSARGS += +firmware=$(IMAGE) +vcd=$(VCD)
+
+# Optional full internal gate-level waveform (can be very large).
+ifeq ($(DUMP_ALL),1)
+COCOTB_PLUSARGS += +dump_all
+endif
+
+include $(shell cocotb-config --makefiles)/Makefile.sim
