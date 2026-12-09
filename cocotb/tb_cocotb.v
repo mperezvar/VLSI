@@ -18,11 +18,22 @@ module tb_cocotb;
     wire spi_cs_n;
     wire spi_cs_n_ram;
 
+    // I2C resolved bus with ideal pull-ups and external open-drain slave.
+    tri1 i2c_sda;
+    tri1 i2c_scl;
+    reg slave_sda_low = 0;
+    reg slave_scl_low = 0;
+    wire i2c_sda_drive_low, i2c_scl_drive_low;
+    assign i2c_sda = i2c_sda_drive_low ? 1'b0 : 1'bz;
+    assign i2c_scl = i2c_scl_drive_low ? 1'b0 : 1'bz;
+    assign i2c_sda = slave_sda_low ? 1'b0 : 1'bz;
+    assign i2c_scl = slave_scl_low ? 1'b0 : 1'bz;
+
     // ==================================================
     // SoC
     // ==================================================
 
-    femto uut (
+    femto #(.CLK_FREQ(25000000)) uut (
         .clk(clk),
         .resetn(resetn),
 
@@ -35,7 +46,11 @@ module tb_cocotb;
 
         .RXD(RXD),
         .TXD(TXD),
-        .LEDS(LEDS)
+        .LEDS(LEDS),
+        .i2c_sda_in(i2c_sda),
+        .i2c_scl_in(i2c_scl),
+        .i2c_sda_drive_low(i2c_sda_drive_low),
+        .i2c_scl_drive_low(i2c_scl_drive_low)
     );
 
     // ==================================================

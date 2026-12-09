@@ -36,19 +36,23 @@ module tt_um_femto(
       // UART and LED
       .LEDS         (uo_out[6]),
       .TXD          (uo_out[7]),
-      .RXD          (ui_in[2])
+      .RXD          (ui_in[2]),
+      .i2c_sda_in   (uio_in[0]),
+      .i2c_scl_in   (uio_in[1]),
+      .i2c_sda_drive_low (uio_oe[0]),
+      .i2c_scl_drive_low (uio_oe[1])
     );
 	
    // Unused outputs
     assign uo_out[1] = 1'b0;
     assign uo_out[4] = 1'b0;
 
-    // Unused bidirectional pins
+    // I2C open drain: output data always zero; OE sinks the line.
     assign uio_out = 8'b0;
-    assign uio_oe  = 8'b0;
+    assign uio_oe[7:2] = 6'b0;
 
     wire unused_inputs = &{
-        1'b0, ena, uio_in, ui_in[7:3], ui_in[1]
+        1'b0, ena, uio_in[7:2], ui_in[7:3], ui_in[1]
     };	
 /* verilator lint_on UNDRIVEN */
 endmodule
@@ -58,7 +62,8 @@ module femto #(
     parameter integer UART_BAUD = 115200,
     parameter integer FLASH_HALF_PERIOD = 1,
     parameter integer RAM_HALF_PERIOD = 5,
-    parameter RAM_LITTLE_ENDIAN = 1'b0
+    parameter RAM_LITTLE_ENDIAN = 1'b0,
+    parameter integer I2C_FREQ = 100000
 )(
     input wire clk,
     input wire resetn,
@@ -75,7 +80,13 @@ module femto #(
     // UART
     output wire LEDS,
     input  wire RXD,
-    output wire TXD
+    output wire TXD,
+
+    // I2C open-drain interface
+    input wire i2c_sda_in,
+    input wire i2c_scl_in,
+    output wire i2c_sda_drive_low,
+    output wire i2c_scl_drive_low
 );
 
 // ======================================================
@@ -98,14 +109,17 @@ wire rd = mem_rstrb;
 wire cs_flash;
 wire cs_ram;
 wire cs_uart;
+wire cs_i2c;
 
 localparam [15:0] FLASH_REGION = 16'h0000;
 localparam [15:0] RAM_REGION   = 16'h0001;
 localparam [15:0] UART_REGION  = 16'h0040;
+localparam [15:0] I2C_REGION   = 16'h0041;
 
 assign cs_flash = (mem_address[31:16] == FLASH_REGION);
 assign cs_ram   = (mem_address[31:16] == RAM_REGION);
 assign cs_uart  = (mem_address[31:16] == UART_REGION);
+assign cs_i2c   = (mem_address[31:16] == I2C_REGION);
 
 // ======================================================
 // Peripheral Signals
@@ -113,6 +127,7 @@ assign cs_uart  = (mem_address[31:16] == UART_REGION);
 
 wire [31:0] spi_rdata;
 wire [31:0] uart_dout;
+wire [31:0] i2c_dout;
 
 wire spi_rbusy;
 wire spi_wbusy;
@@ -186,11 +201,22 @@ MappedSPI #(
 
 
 // ======================================================
+// I2C master (independent memory-mapped peripheral)
+// ======================================================
+peripheral_i2c #(.CLK_FREQ(CLK_FREQ), .I2C_FREQ(I2C_FREQ)) per_i2c (
+    .clk(clk), .resetn(resetn), .cs(cs_i2c), .wr(wr),
+    .addr(mem_address[15:0]), .d_in(mem_wdata[7:0]), .d_out(i2c_dout),
+    .sda_in(i2c_sda_in), .scl_in(i2c_scl_in),
+    .sda_drive_low(i2c_sda_drive_low), .scl_drive_low(i2c_scl_drive_low)
+);
+
+// ======================================================
 // Read Data Multiplexer
 // ======================================================
 
 assign mem_rdata = (cs_flash | cs_ram) ? spi_rdata :
-                    cs_uart            ? uart_dout : 32'b0;
+                    cs_uart            ? uart_dout :
+                    cs_i2c             ? i2c_dout : 32'b0;
  // ============== MUX ========================  // 
 
 `ifdef BENCH
