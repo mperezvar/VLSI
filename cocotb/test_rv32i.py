@@ -1,138 +1,170 @@
-"""Prueba RV32I del femtoRV usando SPI Flash y SPI RAM originales."""
+"""Prueba RV32I con acumulación de errores y diagnóstico del bus."""
 
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, FallingEdge
 
+# Deben coincidir con los operandos de program.S.
+# Para el firmware anterior, cambiar a X1 = 10 y X2 = 3.
+X1 = 58
+X2 = 546
+# Dirección de AUIPC cuando REPORTAR contiene únicamente sw.
+AUIPC_PC = 0x000000C4
+MASK32 = 0xFFFFFFFF
 
-# Resultados esperados del procesador
+
+def u32(value):
+    return value & MASK32
+
+
+# Reproduce la lógica de los seis bloques de saltos del assembly:
+# cuando no se toma el salto, x3 se reemplaza por 99 antes de sumar 1.
+resultado_saltos = 0
+for condicion in (True, X1 != X2, X2 < X1, X1 >= X2,
+                  u32(X2) < u32(X1), u32(X1) >= u32(X2)):
+    resultado_saltos = (resultado_saltos if condicion else 99) + 1
+
 ESPERADO = [
-    ("ADD", 13),
-    ("SUB", 7),
-    ("AND", 2),
-    ("OR", 11),
-    ("XOR", 9),
-
-    ("SLL", 24),
-    ("SRL", 1),
-    ("SRA", 0xFFFFFFFE),
-
-    ("SLT", 1),
-    ("SLTU", 1),
-
-    ("ADDI", 8),
-    ("ANDI", 2),
-    ("ORI", 11),
-    ("XORI", 9),
-
-    ("SLLI", 48),
-    ("SRLI", 5),
-    ("SRAI", 0xFFFFFFFC),
-
-    ("SLTI", 1),
-    ("SLTIU", 1),
-
+    ("ADD", u32(X1 + X2)),
+    ("SUB", u32(X1 - X2)),
+    ("AND", u32(X1 & X2)),
+    ("OR", u32(X1 | X2)),
+    ("XOR", u32(X1 ^ X2)),
+    ("SLL", u32(X2 << (X2 & 31))),
+    ("SRL", u32(X1) >> (X2 & 31)),
+    ("SRA", u32(-16 >> (X2 & 31))),
+    ("SLT", int(X2 < X1)),
+    ("SLTU", int(u32(X2) < u32(X1))),
+    ("ADDI", u32(X1 - 2)),
+    ("ANDI", u32(X1 & 6)),
+    ("ORI", u32(X2 | 8)),
+    ("XORI", u32(X1 ^ 3)),
+    ("SLLI", u32(X2 << 4)),
+    ("SRLI", u32(X1) >> 1),
+    ("SRAI", u32(-16 >> 2)),
+    ("SLTI", int(X2 < 10)),
+    ("SLTIU", int(u32(X2) < 10)),
     ("LUI", 0x12345000),
-    ("AUIPC", 0x000000C4),
-
-    ("SW/LW (SPI RAM)", 10),
+    ("AUIPC", AUIPC_PC),
+    ("SW/LW (SPI RAM)", u32(X1)),
     ("SB/LBU (SPI RAM)", 127),
-
-    ("BEQ/BNE/BLT/BGE/BLTU/BGEU", 6),
-    ("JAL", 7),
-    ("JALR", 8),
-
+    ("BEQ/BNE/BLT/BGE/BLTU/BGEU", resultado_saltos),
+    ("JAL", resultado_saltos + 1),
+    ("JALR", resultado_saltos + 2),
     ("FIN", 0x55),
 ]
 
 
+def señal(dut, ruta):
+    """Una señal ausente (p. ej. netlist) no debe interrumpir el diagnóstico."""
+    try:
+        obj = dut
+        for nombre in ruta.split("."):
+            obj = getattr(obj, nombre)
+        return str(obj.value)
+    except (AttributeError, ValueError, TypeError):
+        return "N/D"
+
+
+def diagnostico(dut):
+    for etiqueta, ruta in (
+        ("PC", "uut.CPU.PC"),
+        ("Instrucción", "uut.CPU.instr"),
+        ("mem_address", "uut.mem_address"),
+        ("mem_wmask", "uut.mem_wmask"),
+        ("mem_wdata", "uut.mem_wdata"),
+        ("mem_rdata", "uut.mem_rdata"),
+        ("SPI CS_N FLASH", "spi_cs_n"),
+        ("SPI CS_N RAM", "spi_cs_n_ram"),
+        ("SPI CLK", "spi_clk"),
+        ("SPI MOSI", "spi_mosi"),
+        ("SPI MISO", "spi_miso"),
+        ("UART TXD", "TXD"),
+    ):
+        dut._log.info("%-16s = %s", etiqueta, señal(dut, ruta))
+
+
 @cocotb.test()
 async def probar_rv32i(dut):
-
-    # 1. Inicializar entradas
     dut.resetn.value = 0
     dut.RXD.value = 1
+    cocotb.start_soon(Clock(dut.clk, 40, unit="ns").start())
 
-    # 2. Generar reloj de 25 MHz
-    cocotb.start_soon(
-        Clock(dut.clk, 40, unit="ns").start()
-    )
-
-    # 3. Mantener reset durante cinco ciclos
     for _ in range(5):
         await RisingEdge(dut.clk)
-
     await FallingEdge(dut.clk)
     dut.resetn.value = 1
 
-    # 4. Comenzar las comprobaciones
     indice = 0
+    correctas = 0
+    fallos = []
+    ciclos_desconocidos = 0
+    desconocido_anterior = False
+    max_ciclos = 250_000
 
-    for _ in range(250_000):
-
+    for ciclo in range(max_ciclos):
+        # Se conserva el punto de muestreo del test original.
         await FallingEdge(dut.clk)
-
-        # Esperar a que el procesador escriba un resultado
-        # Leer la señal sin convertirla todavía a entero
         valido = str(dut.resultado_valido.value)
 
-        # Detectar valores desconocidos
-        if valido in ("X", "Z"):
+        if valido not in ("0", "1"):
+            ciclos_desconocidos += 1
+            # Evita repetir cientos de mensajes si X/Z permanece activo.
+            if not desconocido_anterior:
+                dut._log.error("resultado_valido desconocido: %s; ciclo %d",
+                               valido, ciclo)
+                diagnostico(dut)
+            desconocido_anterior = True
+            continue
 
-            dut._log.error("¡Se detectó una señal desconocida!")
-
-            # Mostrar las señales internas del procesador
-            dut._log.info("PC          = %s", dut.uut.CPU.PC.value)
-            dut._log.info("Instrucción = %s", dut.uut.CPU.instr.value)
-
-            dut._log.info("mem_address = %s", dut.uut.mem_address.value)
-            dut._log.info("mem_wmask   = %s", dut.uut.mem_wmask.value)
-            dut._log.info("mem_wdata   = %s", dut.uut.mem_wdata.value)
-            dut._log.info("mem_rdata   = %s", dut.uut.mem_rdata.value)
-
-            # Mostrar las señales SPI Flash
-            dut._log.info("SPI CS_N    = %s", dut.spi_cs_n.value)
-            dut._log.info("SPI CLK     = %s", dut.spi_clk.value)
-            dut._log.info("SPI MISO    = %s", dut.spi_miso.value)
-
-            assert False, "El procesador presenta señales desconocidas"
-
-        # Esperar hasta recibir un resultado
+        desconocido_anterior = False
         if valido == "0":
             continue
 
-        # Obtener el valor esperado
         nombre, esperado = ESPERADO[indice]
+        pc = señal(dut, "uut.CPU.PC")
+        try:
+            obtenido = int(dut.resultado.value)
+        except (ValueError, TypeError):
+            obtenido = None
 
-        # Leer el resultado del procesador
-        obtenido = int(dut.resultado.value)
+        if obtenido == esperado:
+            correctas += 1
+            dut._log.info("OK   %-27s = 0x%08X | PC=%s",
+                          nombre, obtenido, pc)
+        else:
+            recibido = (f"0x{obtenido:08X}" if obtenido is not None
+                        else str(dut.resultado.value))
+            mensaje = (f"{nombre}: esperado 0x{esperado:08X}, "
+                       f"recibido {recibido} | PC={pc} | ciclo={ciclo}")
+            fallos.append(mensaje)
+            dut._log.error("FAIL %s", mensaje)
+            diagnostico(dut)
 
-        # Comprobar el resultado
-        assert obtenido == esperado, (
-            f"{nombre}: esperado 0x{esperado:08X}, "
-            f"recibido 0x{obtenido:08X}"
-        )
-
-        # Mostrar resultado correcto
-        dut._log.info(
-            "OK %-27s = 0x%08X",
-            nombre,
-            obtenido
-        )
-
-        # Pasar a la siguiente instrucción
+        # Siempre avanzar, tanto en PASS como en FAIL.
         indice += 1
-
-        # Finalizar cuando todas las pruebas pasen
         if indice == len(ESPERADO):
-            dut._log.info(
-                "PASS: %d comprobaciones RV32I",
-                indice
-            )
-            return
+            break
 
-    # Error si no llegaron todos los resultados
-    assert False, (
-        f"Tiempo agotado: {indice}/{len(ESPERADO)} resultados. "
-        "Revisar SPI Flash / SPI RAM."
+    pendientes = len(ESPERADO) - indice
+    if pendientes:
+        dut._log.error("Timeout: %d/%d resultados", indice, len(ESPERADO))
+        diagnostico(dut)
+
+    dut._log.info("========== RESUMEN RV32I ==========")
+    dut._log.info("Correctas: %d", correctas)
+    dut._log.info("Fallidas: %d", len(fallos))
+    dut._log.info("Pendientes: %d", pendientes)
+    dut._log.info("Ciclos con resultado_valido X/Z: %d", ciclos_desconocidos)
+    for fallo in fallos:
+        dut._log.error("  %s", fallo)
+    for nombre, _ in ESPERADO[indice:]:
+        dut._log.warning("  PENDIENTE: %s", nombre)
+
+    # Único assert: se ejecuta al finalizar todas las comprobaciones
+    # o al alcanzar el límite de ciclos.
+    assert not (fallos or pendientes or ciclos_desconocidos), (
+        f"RV32I: {correctas}/{len(ESPERADO)} correctas, "
+        f"{len(fallos)} fallidas, {pendientes} pendientes, "
+        f"{ciclos_desconocidos} ciclos X/Z"
     )
