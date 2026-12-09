@@ -140,6 +140,7 @@ wire spi_wbusy;
    FemtoRV32 CPU(
       .clk(clk),
       .reset(resetn),
+      .interrupt_request(1'b0),
       .mem_addr(mem_address),
       .mem_rdata(mem_rdata),
       .mem_rstrb(mem_rstrb),
