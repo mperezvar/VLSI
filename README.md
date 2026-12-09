@@ -1,3 +1,10 @@
+Autores:
+
+mperezvar@unal.edu.co
+csuarezas@unal.edu.co
+
+Verificar commits para contribuciones
+
 # Novedades del fork
 Se añadió un segmento de test en la carpeta cocotb, que contiene un testbench usando python que verifica que el valor de las operaciones hechas por el procesador si tengan el output esperado en el registro de UART (No envía datos por UART, solamente verifica que el resultado antes de enviarse por UART sea el correcto).
 
