@@ -1,3 +1,472 @@
+## Novedades de branch spi-nuevo
+
+# FemtoRV SoC — RV32I, SPI, UART e I²C
+
+Sistema en chip (SoC) basado en el procesador **FemtoRV32**, implementado en Verilog RTL. El proyecto integra un controlador SPI compartido para memoria Flash y RAM, una interfaz UART y un controlador I²C Master, mediante un bus de memoria de 32 bits y periféricos mapeados en memoria (MMIO).
+
+El objetivo es verificar funcionalmente la arquitectura con Cocotb, sintetizarla con Yosys y la biblioteca SKY130, y posteriormente adaptarla a una FPGA Altera Cyclone IV.
+
+> **Estado:** SPI, UART TX e I²C cuentan con pruebas funcionales RTL aprobadas durante el desarrollo. La regresión completa de la última revisión, la síntesis del SoC con I²C y su implementación física permanecen pendientes de confirmación. Rama de desarrollo: `spi-nuevo`.
+
+## Contenido
+
+- [Arquitectura](#arquitectura)
+- [Mapa de memoria](#mapa-de-memoria)
+- [Asignación de pines](#asignación-de-pines)
+- [Controlador SPI unificado](#controlador-spi-unificado)
+- [Interfaz UART](#interfaz-uart)
+- [Interfaz I²C](#interfaz-i²c)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Instalación y simulación](#instalación-y-simulación)
+- [Compilación del firmware](#compilación-del-firmware)
+- [Resultados de verificación](#resultados-de-verificación)
+- [Depuración con GTKWave](#depuración-con-gtkwave)
+- [Síntesis y trabajo futuro](#síntesis-y-trabajo-futuro)
+
+## Arquitectura
+
+```mermaid
+flowchart TD
+    CPU["FemtoRV32 · RV32I"] <-->|"Bus de 32 bits"| DEC["Decodificador de direcciones y MUX de lectura"]
+    DEC <--> SPI["MappedSPI"]
+    DEC <--> UART["Peripheral UART"]
+    DEC <--> I2C["Peripheral I²C Master"]
+    SPI <-->|"SPI · CS_N_FLASH"| FLASH["SPI Flash · firmware"]
+    SPI <-->|"SPI · CS_N_RAM"| RAM["SPI RAM · datos"]
+    UART <-->|"TXD / RXD"| HOST["Dispositivo UART"]
+    I2C <-->|"SDA / SCL · open-drain"| SLAVE["Dispositivo I²C externo"]
+```
+
+La Flash contiene el programa RV32I. La RAM almacena datos y los periféricos se controlan mediante instrucciones de carga y almacenamiento, sin modificar la ISA del procesador.
+
+| Señal del bus | Ancho | Función |
+| --- | ---: | --- |
+| `mem_address` | 32 | Dirección solicitada por la CPU |
+| `mem_wdata` | 32 | Datos de escritura |
+| `mem_rdata` | 32 | Datos de lectura |
+| `mem_wmask` | 4 | Máscara de escritura por byte |
+| `mem_rstrb` | 1 | Solicitud de lectura |
+| `spi_rbusy`, `spi_wbusy` | 1 cada una | Espera durante transacciones de memoria SPI |
+
+Las señales de acceso se derivan de `wr = |mem_wmask` y `rd = mem_rstrb`. La CPU espera durante los accesos SPI mediante las señales de ocupación; el periférico I²C se controla por *polling* de su propio estado.
+
+### Configuración de reloj
+
+| Parámetro | Valor |
+| --- | --- |
+| Reloj nominal del SoC (`CLK_FREQ`) | 27 MHz |
+| Reloj de las pruebas Cocotb | 25 MHz (40 ns) |
+| UART | 115200 baudios configurados |
+| I²C | 100 kHz objetivo, divisor configurable |
+| Reset del SoC | Activo en bajo |
+
+El testbench I²C configura 25 MHz para el divisor del nuevo periférico. La instancia UART original emplea una constante de 27 MHz; se debe armonizar con el reloj real y revisar `uart.v` antes de la implementación física. El PASS funcional no reemplaza la comprobación de baudrate y márgenes temporales.
+
+## Mapa de memoria
+
+El decodificador selecciona la región mediante `mem_address[31:16]`.
+
+| Periférico | Selector | Dirección base | Ventana de decodificación |
+| --- | --- | --- | --- |
+| SPI Flash | `0x0000` | `0x00000000` | `0x00000000–0x0000FFFF` |
+| SPI RAM | `0x0001` | `0x00010000` | `0x00010000–0x0001FFFF` |
+| UART | `0x0040` | `0x00400000` | `0x00400000–0x0040FFFF` |
+| I²C | `0x0041` | `0x00410000` | `0x00410000–0x0041FFFF` |
+
+Las ventanas indican regiones decodificadas, no capacidades físicas de memoria ni registros válidos en todas las direcciones. La UART utiliza los cinco bits inferiores de la dirección; I²C decodifica los offsets de 16 bits.
+
+## Asignación de pines
+
+El módulo superior `tt_um_femto` conserva la interfaz estándar de Tiny Tapeout. El módulo `femto` contiene la CPU y los periféricos.
+
+| Pin lógico | Señal | Dirección |
+| --- | --- | --- |
+| `ui_in[0]` | SPI MISO | Entrada |
+| `ui_in[2]` | UART RXD | Entrada |
+| `uo_out[0]` | SPI MOSI | Salida |
+| `uo_out[2]` | SPI CS Flash (activo en bajo) | Salida |
+| `uo_out[3]` | SPI CS RAM (activo en bajo) | Salida |
+| `uo_out[5]` | SPI CLK | Salida |
+| `uo_out[6]` | LED | Salida |
+| `uo_out[7]` | UART TXD | Salida |
+| `uio[0]` | I²C SDA | Bidireccional open-drain |
+| `uio[1]` | I²C SCL | Bidireccional open-drain |
+| `clk` | Reloj | Entrada |
+| `rst_n` | Reset activo en bajo | Entrada |
+
+Los demás GPIO se reservan. En I²C, `uio_out` permanece a cero y `uio_oe[0]` y `uio_oe[1]` habilitan el nivel bajo correspondiente. Con OE desactivado, el pin se libera y el nivel alto se obtiene mediante una resistencia pull-up. Los niveles se leen por `uio_in[0]` y `uio_in[1]`. En hardware se requieren pull-ups compatibles con la tensión del banco de E/S y la capacitancia del bus.
+
+## Controlador SPI unificado
+
+`MappedSPI.v` sustituye los controladores independientes de Flash y RAM. Ambos dispositivos comparten MOSI, MISO y reloj SPI, con señales de selección independientes.
+
+- FSM de cuatro estados: `START`, `WAIT_INST`, `SEND`, `RECEIVE`.
+- Un contador de bits y registros de desplazamiento compartidos para el camino de datos.
+- SPI modo 0: reloj inactivo en bajo, desplazamiento en flanco descendente y recepción en flanco ascendente.
+- Flash de lectura (`0x03`) y RAM de lectura/escritura (`0x03` / `0x02`).
+- Encabezado de 32 bits: comando de 8 bits y dirección de 24 bits; transferencia de datos de 32 bits.
+- Semiperiodos configurados en 1 ciclo para Flash y 5 ciclos para RAM en la instancia de referencia.
+
+```mermaid
+stateDiagram-v2
+    [*] --> START
+    START --> WAIT_INST
+    WAIT_INST --> SEND: Solicitud válida
+    SEND --> RECEIVE: Encabezado completo
+    RECEIVE --> START: Datos completos
+```
+
+La versión de referencia de `MappedSPI` alinea direcciones a palabra de 32 bits y no recibe `mem_wmask` directamente. Las pruebas `SB/LBU` constituyen casos funcionales concretos, no una garantía de escrituras parciales en todas las posiciones. Se recomienda añadir pruebas de `SB` y `SH` sobre cada posición y comprobar la conservación de bytes vecinos. La reducción de área por unificación se cuantificará con síntesis bajo condiciones equivalentes.
+
+## Interfaz UART
+
+El periférico `perip_uart.v` conecta el bus de la CPU con `uart.v`. El registro de datos TX almacena los ocho bits menos significativos de la palabra escrita.
+
+| Dirección | Escritura | Lectura |
+| --- | --- | --- |
+| `0x00400008` | Byte TX | Byte RX |
+| `0x00400010` | Control | Estado |
+
+| Bit | Control (escritura) | Estado (lectura) |
+| ---: | --- | --- |
+| 0 | `rx_ack` | — |
+| 2 | LED | — |
+| 3 | `tx_wr` | — |
+| 7 | — | `rx_error` |
+| 8 | — | `rx_avail` |
+| 9 | — | `tx_busy` |
+
+Para transmitir un byte, el firmware carga el registro de datos, activa el bit 3, espera que `tx_busy` se active, desactiva `tx_wr` y espera el final de la transmisión.
+
+### Verificación de la salida serial
+
+Se distinguen dos pruebas independientes:
+
+1. `test_rv32i.py` observa las escrituras de 32 bits en el bus de memoria (`0x00400008`).
+2. `test_uart.py` decodifica el pin `TXD` como tramas 8N1, verifica los bits de inicio y parada y reconstruye cada resultado de 32 bits a partir de cuatro bytes little-endian.
+
+Por ejemplo, `0x0000025C` (58 + 546) se transmite como `5C 02 00 00`.
+
+En `program.S`, la macro `REPORTAR` debe generar una sola escritura por resultado del test de bus. En `program_uart.S`, la macro llama a `enviar_palabra` para producir cuatro tramas. Mezclar ambas estrategias produce escrituras adicionales en el mismo registro y desincroniza el monitor del bus.
+
+La prueba UART TX se reportó aprobada en RTL; la recepción UART RX todavía requiere una prueba independiente.
+
+## Interfaz I²C
+
+`perip_i2c.v` implementa un controlador maestro single-master, con reloj objetivo de 100 kHz y direccionamiento de siete bits gestionado por firmware. El procesador inicia operaciones mediante registros MMIO y consulta su estado sin bloquear el bus de CPU.
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> START: 0x01
+    START --> IDLE
+    IDLE --> TRANSFER: 0x04 / 0x08 / 0x18
+    TRANSFER --> ACK: 8 bits
+    ACK --> IDLE
+    IDLE --> STOP: 0x02
+    STOP --> IDLE
+```
+
+La FSM utiliza un contador de fase, un contador de bits, un divisor de reloj y un registro de desplazamiento de ocho bits compartido entre TX y RX. Las líneas de entrada se sincronizan con el reloj del sistema. El controlador conserva SCL bajo entre comandos de una transacción activa.
+
+### Registros MMIO
+
+| Dirección | Registro | Acceso | Función |
+| --- | --- | --- | --- |
+| `0x00410000` | `DATA` | R/W | Cargar byte TX o recuperar byte RX |
+| `0x00410004` | `CTRL` | W | Ejecutar comando |
+| `0x00410008` | `STATUS` | R | Consultar estado |
+
+| Comando | Valor | Descripción |
+| --- | --- | --- |
+| START | `0x01` | Inicio o repeated START |
+| STOP | `0x02` | Finalización |
+| WRITE | `0x04` | Envía ocho bits y recibe ACK/NACK |
+| READ + ACK | `0x08` | Recibe ocho bits y responde ACK |
+| READ + NACK | `0x18` | Recibe ocho bits y responde NACK |
+
+Los comandos son valores exclusivos, no una combinación arbitraria de operaciones.
+
+| Bit STATUS | Nombre | Descripción |
+| ---: | --- | --- |
+| 0 | BUSY | Operación en progreso |
+| 1 | NACK | NACK recibido del esclavo |
+| 2 | DONE | Operación finalizada |
+| 3 | ERROR | Comando inválido |
+| 4 | ACTIVE | Transacción iniciada |
+| 31:5 | — | Reservados a cero |
+
+`DONE`, `NACK` y `ERROR` se limpian al aceptar un comando nuevo. `ACTIVE` puede permanecer a uno con `BUSY=0` entre operaciones. No escribir `DATA` ni `CTRL` mientras `BUSY=1`. El registro `DATA` se desplaza durante la transmisión y no conserva necesariamente el byte TX original.
+
+### Ejemplo de firmware RV32I
+
+El siguiente fragmento ilustra un START y el envío de la dirección de escritura `0xA0` (dirección I²C de siete bits `0x50`). El código real de prueba está en `program_i2c.S`.
+
+```asm
+    lui x20, 0x410       # Base I2C: 0x00410000
+    addi x5, x0, 1
+    sw x5, 4(x20)        # START
+wait_start:
+    lw x6, 8(x20)
+    andi x7, x6, 1
+    bne x7, x0, wait_start
+
+    addi x5, x0, 0xA0
+    sw x5, 0(x20)        # DATA
+    addi x5, x0, 4
+    sw x5, 4(x20)        # WRITE
+wait_write:
+    lw x6, 8(x20)
+    andi x7, x6, 1
+    bne x7, x0, wait_write
+    andi x7, x6, 2       # Comprobar NACK
+    # Continuar o terminar con STOP según el resultado.
+```
+
+Es una secuencia parcial ilustrativa. Un firmware de aplicación debe manejar errores y límites de espera, y terminar correctamente la transacción con STOP.
+
+### Prueba de comunicación I²C
+
+El testbench emplea redes `tri1` para representar pull-ups ideales y un esclavo externo controlado desde Cocotb. Se comprueban tanto las señales SDA/SCL como los resultados que lee el procesador.
+
+```text
+START  A0 ACK  12 ACK  repeated START  A1 ACK
+       A5 ACK  3C NACK  STOP
+START  A2 NACK STOP
+```
+
+- `A0` y `A1`: dirección de escritura y lectura del esclavo simulado `0x50`.
+- `12`: puntero de registro enviado al esclavo.
+- `A5` y `3C`: bytes devueltos por el esclavo.
+- `A2`: dirección de escritura de un dispositivo inexistente (`0x51`).
+- Clock stretching: el esclavo mantiene SCL bajo durante 30 µs adicionales tras la liberación del master.
+
+El controlador no implementa arbitraje multi-master, direccionamiento de diez bits, FIFO, interrupciones, recuperación automática del bus ni timeout de clock stretching en hardware. El modelo es un esclavo de prueba dirigido por una secuencia, no una EEPROM completa.
+
+## Estructura del repositorio
+
+Árbol de los archivos relevantes para la arquitectura y la verificación (no exhaustivo):
+
+```text
+VLSI/
+├── femtoRV/
+│   ├── OpenLane/src/
+│   │   ├── femto.v
+│   │   ├── femtorv32_quark_un_irq.v
+│   │   ├── MappedSPI.v
+│   │   ├── perip_uart.v
+│   │   ├── uart.v
+│   │   └── perip_i2c.v
+│   ├── cores/
+│   │   ├── sim_spi_flash/spiflash.v
+│   │   └── sim_spi_ram/spiram.v
+│   └── firmware/asm/fix_shift.py
+├── cocotb/
+│   ├── Makefile
+│   ├── tb_cocotb.v
+│   ├── bin_to_hex.py
+│   ├── test_rv32i.py
+│   ├── program.S
+│   ├── firmware_flash.hex
+│   ├── test_uart.py
+│   ├── program_uart.S
+│   ├── firmware_uart.hex
+│   ├── test_i2c.py
+│   ├── program_i2c.S
+│   └── firmware_i2c.hex
+└── README.md
+```
+
+## Instalación y simulación
+
+### Requisitos
+
+Entorno Linux con Git, Python y `venv`, GNU Make, Icarus Verilog (`iverilog` y `vvp`), Cocotb 2.x, GTKWave (opcional), y Clang/LLD/LLVM para regenerar firmwares RISC-V.
+
+Ejemplo para Debian/Ubuntu (los nombres de paquetes pueden variar según la distribución):
+
+```bash
+sudo apt update
+sudo apt install git make python3 python3-venv iverilog gtkwave clang lld llvm
+```
+
+### Obtener el proyecto
+
+```bash
+git clone --branch spi-nuevo https://github.com/mperezvar/VLSI.git
+cd VLSI/cocotb
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'cocotb>=2.0,<3'
+
+iverilog -V
+cocotb-config --version
+```
+
+El clon presupone que la rama y los archivos de prueba ya fueron publicados. Para una copia existente, entrar directamente en su carpeta `cocotb`. La prueba I²C reportada utilizó Python 3.13.8, Icarus Verilog 12.0 y Cocotb 2.1.0.
+
+### Ejecutar las pruebas RTL
+
+El Makefile permite seleccionar el módulo Python mediante `COCOTB_TEST_MODULES` y la imagen de Flash mediante `IMAGE`, que se convierte en `+firmware=<archivo>`.
+
+```bash
+make clean
+
+# CPU y memorias SPI: seleccionar la imagen RV32I compatible con el test.
+make sim COCOTB_TEST_MODULES=test_rv32i IMAGE=firmware_flash.hex
+
+# Transmisión serial UART.
+make sim COCOTB_TEST_MODULES=test_uart IMAGE=firmware_uart.hex
+
+# Comunicación I2C.
+make sim COCOTB_TEST_MODULES=test_i2c IMAGE=firmware_i2c.hex
+```
+
+**Importante:** si `firmware_flash.hex` se sustituyó por la imagen UART durante pruebas anteriores, usar `IMAGE=firmware_flash.rv32i.hex` (si existe y es el respaldo correcto). No se debe confundir el firmware de bus con el de UART. Los operandos de `program.S`, la tabla `ESPERADO` del test y la dirección de `AUIPC` deben corresponder a la misma compilación.
+
+### Regresión y conservación de resultados
+
+Desde `cocotb/`, con el entorno virtual activo:
+
+```bash
+#!/usr/bin/env bash
+set -o pipefail
+mkdir -p regresion
+rv_image=firmware_flash.hex  # Cambiar al respaldo RV32I si corresponde.
+failed=0
+
+for test in rv32i uart i2c; do
+    case "$test" in
+        rv32i) image="$rv_image" ;;
+        uart)  image=firmware_uart.hex ;;
+        i2c)   image=firmware_i2c.hex ;;
+    esac
+    if [[ ! -f "$image" ]]; then
+        echo "Falta $image" >&2
+        failed=1
+        continue
+    fi
+    rm -f cocotb_femto.vcd results.xml
+    if make sim COCOTB_TEST_MODULES="test_$test" IMAGE="$image" \
+        2>&1 | tee "regresion/$test.log"; then
+        echo "$test: PASS"
+    else
+        echo "$test: FAIL"
+        failed=1
+    fi
+    if [[ -f cocotb_femto.vcd ]]; then
+        cp cocotb_femto.vcd "regresion/$test.vcd"
+    fi
+    if [[ -f results.xml ]]; then
+        cp results.xml "regresion/$test.xml"
+    fi
+done
+exit "$failed"
+```
+
+Guardar este bloque como un script Bash si se quiere ejecutarlo de forma recurrente. Los resultados y las formas de onda se conservan por separado, incluso si una prueba falla.
+
+## Compilación del firmware
+
+El firmware se ensambla para RV32I sin biblioteca estándar, se enlaza en dirección cero y se convierte a un binario plano. El script `bin_to_hex.py` genera la imagen que carga el modelo SPI Flash mediante `$readmemh`.
+
+```bash
+# Firmware RV32I: genera firmware_flash.hex y firmware_shifted.hex.
+make firmware
+
+# Firmware I2C: genera firmware_i2c.hex sin sobrescribir las otras imágenes.
+make firmware_i2c
+```
+
+Para regenerar el firmware UART:
+
+```bash
+clang --target=riscv32-unknown-elf -march=rv32i -mabi=ilp32 \
+    -nostdlib -fuse-ld=lld \
+    -Wl,--image-base=0 -Wl,-Ttext=0 -Wl,--no-relax \
+    -o program_uart.elf program_uart.S
+llvm-objcopy -O binary program_uart.elf program_uart.bin
+python3 bin_to_hex.py program_uart.bin firmware_uart.hex
+```
+
+El Makefile original también contempla una imagen desplazada para pruebas anteriores de SPI. Usar la imagen sin desplazamiento que corresponda al controlador actual, salvo que se esté investigando expresamente ese comportamiento.
+
+## Resultados de verificación
+
+### Pruebas implementadas
+
+| Test | Observación | Cobertura funcional | Estado informado |
+| --- | --- | --- | --- |
+| `test_rv32i.py` | Bus de CPU | 27 resultados previstos: aritmética, lógica, desplazamientos, comparaciones, inmediatos, memoria, saltos y FIN | PASS en etapa anterior |
+| `test_uart.py` | TXD | 27 palabras de 32 bits / 108 tramas previstas, inicio, datos y parada | PASS en etapa anterior |
+| `test_i2c.py` | SDA, SCL y bus CPU | 14 resultados, START/STOP, repeated START, escritura, lectura, ACK/NACK y clock stretching | PASS en RTL con I²C |
+
+La prueba RV32I incluye `ADD`, `SUB`, `AND`, `OR`, `XOR`, `SLL`, `SRL`, `SRA`, `SLT`, `SLTU`, `ADDI`, `ANDI`, `ORI`, `XORI`, `SLLI`, `SRLI`, `SRAI`, `SLTI`, `SLTIU`, `LUI`, `AUIPC`, `SW/LW`, `SB/LBU`, saltos condicionales, `JAL` y `JALR`. Es una selección de casos funcionales, no una certificación exhaustiva de RV32I.
+
+### Evidencia de la ejecución I²C
+
+Resultado reportado en la simulación del 8 de diciembre de 2026:
+
+```text
+CPU OK read byte 0               = 0x000000A5
+CPU OK read byte 1               = 0x0000003C
+CPU OK absent address NACK       = 0x00000016
+CPU OK final STOP                = 0x00000004
+CPU OK FIN                       = 0x00000055
+CPU results: 14/14; START/STOP: ['START', 'START', 'STOP', 'START', 'STOP']; errors: 0
+test_i2c.probar_i2c passed
+```
+
+| Métrica | Resultado |
+| --- | ---: |
+| Resultados CPU correctos | 14/14 |
+| Errores detectados | 0 |
+| Tests Cocotb aprobados en esa ejecución | 1/1 |
+| Tiempo simulado | 1 140 220 ns (1,14022 ms) |
+| Tiempo real de la prueba | 1,89 s |
+| Periodo SCL estable observado | 10,16 µs |
+| Frecuencia SCL estimada | 98,43 kHz |
+
+La frecuencia se estima a partir de flancos ascendentes consecutivos del registro de simulación, fuera del intervalo de clock stretching. No equivale a una medición física. El warning `$readmemh: Not enough words ... [0:4095]` indica que la imagen no llena toda la memoria simulada; no impidió aprobar el ensayo. No debe confundirse con `Unable to open`, que significa que el firmware no se cargó.
+
+La prueba I²C inspecciona el protocolo en las señales resueltas; los mensajes CPU se observan en el bus, no a través de la salida UART TX. Se deja pendiente una prueba de aplicación que transmita por UART los bytes recibidos mediante I²C.
+
+## Depuración con GTKWave
+
+```bash
+gtkwave cocotb_femto.vcd
+# O una forma de onda guardada en la regresión:
+gtkwave regresion/i2c.vcd
+```
+
+| Bloque | Señales de interés |
+| --- | --- |
+| CPU | `PC`, `instr`, `mem_address`, `mem_wdata`, `mem_rdata`, `mem_wmask` |
+| SPI | `spi_clk`, `spi_mosi`, `spi_miso`, `spi_cs_n`, `spi_cs_n_ram`, `spi_rbusy`, `spi_wbusy` |
+| UART | `TXD`, `RXD`, `d_in_uart`, `uart_ctrl`, `tx_wr`, `tx_busy` |
+| I²C | `i2c_sda`, `i2c_scl`, `i2c_sda_drive_low`, `i2c_scl_drive_low`, `slave_sda_low`, `slave_scl_low` |
+| FSM I²C | `uut.per_i2c.state`, `phase`, `bit_count`, `data_reg`, `active` |
+
+Algunas señales están dentro de las instancias `uut`, `CPU`, `mapped_spi`, `per_uart` o `per_i2c`. Sus rutas pueden cambiar en la netlist sintetizada. Los caracteres no imprimibles que aparecen junto a mensajes de prueba provienen del bloque de depuración `BENCH`, que imprime bytes escritos en la región UART.
+
+## Síntesis y trabajo futuro
+
+Se mantiene el flujo de trabajo incremental: simulación RTL → síntesis lógica → simulación funcional de netlist → implementación FPGA.
+
+La simulación funcional de la netlist no sustituye el análisis temporal ni la comprobación eléctrica del dispositivo. No se presentan métricas de área del SoC con I²C ni resultados de FPGA todavía.
+
+## Referencias técnicas
+
+- [FemtoRV — proyecto original](https://github.com/BrunoLevy/learn-fpga)
+- [Cocotb — documentación](https://docs.cocotb.org/)
+- [Icarus Verilog](https://steveicarus.github.io/iverilog/)
+- [NXP UM10204 — I²C-bus specification and user manual](https://www.nxp.com/docs/en/user-guide/UM10204.pdf)
+- [Tiny Tapeout — especificación GPIO](https://tinytapeout.com/specs/gpio/)
+- [Yosys — documentación](https://yosyshq.readthedocs.io/)
+- [SKY130 PDK — documentación](https://skywater-pdk.readthedocs.io/)
+
+
+
 # Instalación de Herramientas – Flujo ASIC
 
 Este documento recoge los pasos para instalar las herramientas utilizadas para trabajar con en el flujo de diseño ASIC 
