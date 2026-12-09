@@ -1166,6 +1166,23 @@ La prueba se considera exitosa cuando:
   espera agotados durante la simulación.
 
 
+## Technical Documentation
+
+The complete technical documentation covers:
+
+- FemtoRV32 SoC architecture and memory map.
+- Unified SPI Flash and RAM controller.
+- UART and I2C peripheral integration.
+- RTL verification using Cocotb.
+- Reproducible SKY130 synthesis using Yosys and Podman.
+- Post-synthesis functional verification.
+- Bare-metal assembly and C application development.
+- GTKWave waveform analysis.
+- Startup requirements and known limitations.
+
+[Complete Technical Documentation](README_VERIFICATION.md)
+
+
 ## Referencias
 
 - [Repositorio original: Introduction to ASIC Flow](https://github.com/KanishR1/Introduction-to-ASIC-Flow)
